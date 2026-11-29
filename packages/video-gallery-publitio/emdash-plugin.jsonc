@@ -1,0 +1,70 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "video-gallery-publitio",
+	"name": "Video Gallery (Publit.io BYOK)",
+	"description": "Sandboxed EmDash Video Gallery (Publit.io BYOK): 6-locale studio, folder sync, signed upload URLs, 1-line embed & 4 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"video",
+		"gallery",
+		"publitio",
+		"hls",
+		"mcp"
+	],
+	"capabilities": [
+		"network:request"
+	],
+	"allowedHosts": [
+		"api.publit.io"
+	],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/videos",
+				"label": "Video Gallery",
+				"icon": "film"
+			}
+		],
+		"settingsSchema": {
+			"publitioApiKey": {
+				"type": "string",
+				"label": "Publit.io API Key (BYOK)",
+				"description": "Your Publit.io API Key from Publit.io Dashboard -> API.",
+				"default": ""
+			},
+			"publitioApiSecret": {
+				"type": "secret",
+				"label": "Publit.io API Secret (BYOK)",
+				"description": "Encrypted by EmDash host and sent exclusively to api.publit.io to sign folder sync & upload requests; never exposed to browsers."
+			},
+			"publitioFolder": {
+				"type": "string",
+				"label": "Default Publit.io Folder Name or ID (Optional)",
+				"description": "Target Publit.io folder to sync and upload into (leave empty for root).",
+				"default": ""
+			},
+			"publitioPlayerId": {
+				"type": "string",
+				"label": "Custom Publit.io Player ID (Optional)",
+				"description": "Optional custom Player ID created in Publit.io Dashboard -> Players.",
+				"default": ""
+			},
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate copy-ready 1-line gallery embed snippets (e.g. https://example.com).",
+				"placeholder": "https://example.com"
+			}
+		}
+	}
+}

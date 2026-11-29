@@ -5,6 +5,12 @@
 - **SSH Push Command on Windows**: Always use `GIT_SSH_COMMAND='"C:/Program Files/Git/usr/bin/ssh.exe" -o BatchMode=yes' git push ssh main` (and tags).
 - **Packages**: Listed in `fastblog-plugins.json` and living under `packages/<slug>/`. Every new package must include full 6-locale UI (`zh-TW`, `zh-CN`, `en`, `ja`, `ko`, `es`), `BlockGuideKit` interactive onboarding, `tests/` unit checks, and pass `pnpm build && pnpm typecheck && pnpm test && pnpm validate`.
 
+## Mandatory Dual-Track EmDash Plugin Development Covenant (Rule 56)
+
+Every time a new EmDash plugin is developed in the future, it MUST be delivered in **two versions**:
+1. **Open-Source MIT Sandbox Plugin (`@plugins.fastblog.cc/<slug>` in `E:\fastblog-plugins`)**: Simple, lightweight, minimal-permission BYOK standalone plugin with **ZERO integration or coupling to FastBlog Pro Native plugins**.
+2. **FastBlog Pro Native Plugin (`E:\fastblog-workspace\template`)**: Deeply integrated with existing FastBlog Pro Native plugins (e.g., Newsletter Superman `newsletter-superman`, Commerce `fastblog-commerce`, Course LMS `fastblog-lms`, i18n `fastblog-i18n`, etc.). The exact cross-plugin integration features are decided by the user during planning (`/plan` / `/grill-me`).
+
 ## Mandatory Flagship Auto-Sync Covenant (`https://fastblog.cc` — Rule 55)
 
 Every time a new open-source Sandbox plugin is created or updated in this repository, you MUST automatically sync all changes to `E:\fastblog-workspace` and `https://fastblog.cc` (`blog-official`, D1 `emdash_db_official` UUID `5570a1aa-d11d-42e8-bb71-426c85d1c320`) in the same task — never wait for the user to ask:

@@ -3,6 +3,7 @@
   "packages": [
     "countdown-gif",
     "fastblog-i18n-byok",
-    "contact-form-byok"
+    "contact-form-byok",
+    "video-gallery-publitio"
   ]
 }
