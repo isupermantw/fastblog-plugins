@@ -39,7 +39,7 @@
 			"publitioApiKey": {
 				"type": "string",
 				"label": "Publit.io API Key (BYOK)",
-				"description": "Your Publit.io API Key from Publit.io Dashboard -> API.",
+				"description": "Your Publit.io API Key from Publit.io Dashboard -> API (sign up at https://publit.io?ref=eric-tung32).",
 				"default": ""
 			},
 			"publitioApiSecret": {

@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/video-gallery-publitio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open-source EmDash Sandbox Video Gallery (Publit.io BYOK): 6-locale Block Kit studio, 1-click folder sync, single-use signed upload URLs, 1-line responsive gallery embed & 4 MCP tools.",
   "license": "MIT",
   "type": "module",

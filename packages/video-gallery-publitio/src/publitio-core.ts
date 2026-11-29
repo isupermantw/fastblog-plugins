@@ -208,5 +208,5 @@ export function formatDuration(seconds: number): string {
 export function buildEmbedSnippet(siteOrigin: string, folderId = ""): string {
 	const origin = String(siteOrigin || "https://your-site.com").replace(/\/+$/, "");
 	const folderAttr = folderId ? ` data-folder="${folderId.replace(/"/g, "")}"` : "";
-	return `<div id="publitio-video-gallery"${folderAttr}></div>\n<script src="${origin}/_emdash/api/plugins/video-gallery-publitio/embed.js" defer></script>`;
+	return `<div id="publitio-video-gallery"${folderAttr}></div>\n<script src="${origin}/_emdash/api/plugins/video-gallery-publitio/embed-js" defer></script>`;
 }

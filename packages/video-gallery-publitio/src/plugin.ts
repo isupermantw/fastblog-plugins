@@ -354,7 +354,7 @@ const plugin: SandboxedPlugin = {
 			},
 		}),
 
-		"embed.js": pluginRoute({
+		"embed-js": pluginRoute({
 			public: true,
 			methods: ["GET"],
 			request: { body: "none" },

@@ -16,7 +16,7 @@ test("dist/plugin.mjs builds cleanly and exports SandboxedPlugin with admin rout
 	assert.equal(typeof plugin.routes.admin.handler, "function");
 	assert.equal(plugin.routes.admin.permission, "plugins:manage");
 	assert.equal(plugin.routes["public-videos"].public, true);
-	assert.equal(plugin.routes["embed.js"].public, true);
+	assert.equal(plugin.routes["embed-js"].public, true);
 
 	const builtManifest = JSON.parse(
 		fs.readFileSync(path.join(pkgRoot, "dist", "manifest.json"), "utf8"),

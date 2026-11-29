@@ -11,6 +11,10 @@ Every time a new EmDash plugin is developed in the future, it MUST be delivered 
 1. **Open-Source MIT Sandbox Plugin (`@plugins.fastblog.cc/<slug>` in `E:\fastblog-plugins`)**: Simple, lightweight, minimal-permission BYOK standalone plugin with **ZERO integration or coupling to FastBlog Pro Native plugins**.
 2. **FastBlog Pro Native Plugin (`E:\fastblog-workspace\template`)**: Deeply integrated with existing FastBlog Pro Native plugins (e.g., Newsletter Superman `newsletter-superman`, Commerce `fastblog-commerce`, Course LMS `fastblog-lms`, i18n `fastblog-i18n`, etc.). The exact cross-plugin integration features are decided by the user during planning (`/plan` / `/grill-me`).
 
+## Mandatory Publit.io Affiliate Link Covenant (Rule 57)
+
+Whenever any plugin UI, settings description, README, or article mentions `Publit.io` / `Publitio`, naturally include the referral link `https://publit.io?ref=eric-tung32` (with `rel="noopener noreferrer"` where HTML/JSX applies).
+
 ## Mandatory Flagship Auto-Sync Covenant (`https://fastblog.cc` — Rule 55)
 
 Every time a new open-source Sandbox plugin is created or updated in this repository, you MUST automatically sync all changes to `E:\fastblog-workspace` and `https://fastblog.cc` (`blog-official`, D1 `emdash_db_official` UUID `5570a1aa-d11d-42e8-bb71-426c85d1c320`) in the same task — never wait for the user to ask:
