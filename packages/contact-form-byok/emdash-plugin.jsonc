@@ -1,0 +1,94 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "contact-form-byok",
+	"name": "Contact Form & Inbox (Emailit BYOK)",
+	"description": "Sandboxed EmDash contact form (Emailit BYOK): 6-locale embed, Turnstile anti-spam, Block Kit inbox, CSV & 5 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"contact",
+		"form",
+		"emailit",
+		"turnstile",
+		"mcp"
+	],
+	"capabilities": [
+		"network:request"
+	],
+	"allowedHosts": [
+		"api.emailit.com",
+		"challenges.cloudflare.com"
+	],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/contact",
+				"label": "Contact Inbox",
+				"icon": "mail"
+			}
+		],
+		"settingsSchema": {
+			"emailitApiKey": {
+				"type": "secret",
+				"label": "Emailit API Key (BYOK)",
+				"description": "Encrypted by EmDash host and sent exclusively to api.emailit.com for admin notifications and visitor autoresponders."
+			},
+			"fromEmail": {
+				"type": "string",
+				"label": "Verified Sender Email",
+				"description": "Verified sender address on your Emailit domain (e.g. noreply@yourdomain.com).",
+				"default": ""
+			},
+			"fromName": {
+				"type": "string",
+				"label": "Sender Display Name",
+				"description": "Display name shown in outgoing notification and autoresponder emails.",
+				"default": ""
+			},
+			"notifyEmail": {
+				"type": "string",
+				"label": "Admin Notification Recipient Email",
+				"description": "Inbox address where new contact form submissions are delivered.",
+				"default": ""
+			},
+			"autoresponderEnabled": {
+				"type": "boolean",
+				"label": "Send Visitor Confirmation Autoresponder",
+				"description": "Automatically send a polite receipt email to the visitor after submission.",
+				"default": true
+			},
+			"turnstileSiteKey": {
+				"type": "string",
+				"label": "Cloudflare Turnstile Site Key (Optional)",
+				"description": "Public site key for Turnstile bot protection on your contact form.",
+				"default": ""
+			},
+			"turnstileSecretKey": {
+				"type": "secret",
+				"label": "Cloudflare Turnstile Secret Key (Optional)",
+				"description": "Encrypted by EmDash host and sent exclusively to challenges.cloudflare.com."
+			},
+			"blockedKeywords": {
+				"type": "string",
+				"label": "Blocked Spam Keywords (comma-separated)",
+				"description": "Submissions matching these keywords are silently quarantined as spam without sending email.",
+				"default": "casino,crypto giveaway,viagra,seo backlinks"
+			},
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate copy-ready embed snippets (e.g. https://example.com).",
+				"placeholder": "https://example.com"
+			}
+		}
+	}
+}

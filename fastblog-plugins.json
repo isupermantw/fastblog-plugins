@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "packages": [
     "countdown-gif",
-    "fastblog-i18n-byok"
+    "fastblog-i18n-byok",
+    "contact-form-byok"
   ]
 }
