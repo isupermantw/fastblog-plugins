@@ -31,3 +31,28 @@ Every time a new open-source Sandbox plugin is created or updated in this reposi
 3. **Sync `shop_products` & Deploy**:
    - Audit and update plugin counts and descriptions in `emdash_db_official` `shop_products` (e.g., `prod_fastblog_pro_annual`, `prod_fastblog_flagship_dfy`).
    - Build/test `E:\fastblog-workspace\template`, push to GitHub, deploy `blog-official` (`fastblog.cc`), and purge affected Cloudflare CDN cache keys.
+
+## Standardized Sandbox Plugin Development, Media/Video & Registry Release SOP (Rule 60)
+
+Full playbook: [docs/SANDBOX_PLUGIN_RELEASE_SOP.md](./docs/SANDBOX_PLUGIN_RELEASE_SOP.md). Every new or upgraded open-source Sandbox plugin (`@plugins.fastblog.cc/<slug>`) MUST complete all 6 gates before handoff:
+
+1. **8-Locale UI, BlockGuideKit & RFC 0001 Sandbox Compliance**:
+   - Full 8-locale UI (`zh-TW`, `zh-CN`, `en`, `ja`, `ko`, `es`, `fr`, `de`) + `BlockGuideKit` with `videoGuideUrl: "https://fastblog.cc/videos/sandbox-<slug>"`.
+   - `emdash-plugin.jsonc`: `description` `<= 140 graphemes`, `keywords` `<= 5`, `mcp.tools.<name>` uses `input:` (never `inputSchema:`).
+   - Block Kit (`@emdash-cms/blocks/server`): `elements.link(label, { kind: "external", url }, { appearance: "secondary" })`, `blocks.code({ code })` (no `"html"`/`"csv"` language), `blocks.form({ submit: { label, actionId } })`, `blocks.table({ pageActionId })`.
+   - Code tarball `<= 256 KB` decompressed (`<= 128 KB`/file, `<= 20` files, zero Node built-ins); must pass `pnpm build; pnpm typecheck; pnpm test; pnpm validate; pnpm bundle`.
+2. **Registry Visual Assets (`./images/` + `release.artifacts`)**:
+   - Store visual assets outside the code bundle in `packages/<slug>/images/` so they upload as separate PDS blobs (`cdn.em-da.sh`) without consuming the `256 KB` code cap.
+   - Generate Brand Icon (`256x256` PNG) & Banner (`1280x720` PNG) via `node scripts/generate-registry-media.mjs --only=<slug>`.
+   - Capture 4 UI screenshots (`1280x800` PNG, `<= 1 MiB` each: `01-overview.png`, `02-workspace.png`, `03-guide.png`, `04-preview.png`) against local Sandbox Harness (`scripts/sandbox-harness/render-studio.mjs`, port `4399`) via `node E:\fastblog-workspace\scripts\video-studio\run-sandbox-suite.mjs --only=<slug> --screenshots-only`.
+   - Wire `icon`, `banner`, and `screenshots` in `emdash-plugin.jsonc` -> `release.artifacts`.
+3. **5 CommonMark Registry Sections (`./docs/*.md`)**:
+   - `plugins.emdashcms.com` does **NOT** render `README.md`; populate all 5 `sections` (`description`, `installation`, `faq`, `security`, `changelog`) via `{ "file": "./docs/<section>.md" }`, each strictly `<= 2,000 graphemes` / `20,000 bytes`.
+   - Place `🎬 **Watch the 8-Locale Video Tutorial:** [https://fastblog.cc/videos/sandbox-<slug>](https://fastblog.cc/videos/sandbox-<slug>)` at the top of `docs/description.md` and `docs/installation.md` (registry prose cannot embed `<video>`/`<iframe>`).
+4. **16:9 English-Voiced + 8-Locale CC Video Tutorial (`fastblog.cc/videos/sandbox-<slug>`)**:
+   - Record & publish via `$env:NODE_OPTIONS='--use-system-ca'; $env:TTS_PROVIDER='openai'; node E:\fastblog-workspace\scripts\video-studio\run-sandbox-suite.mjs --only=<slug> --publish` (auto-`chdir` to `E:\fastblog-workspace`, strips hyphens for Publit.io `public_id`, generates 8-locale WebVTT CC from `sourceLocale: "en"`, syncs D1 `emdash_db_official`).
+5. **Two-Track EmDash Registry Release & Moderation Tracking**:
+   - **Direct Publish (first release / non-delegated)**: `emdash-plugin publish` then `emdash-plugin update-package --yes`.
+   - **Provenance OIDC Delegated**: bump version, commit, tag `<slug>@<version>`, push `main` + tag via SSH (`emdash-release.yml` publishes tarball + `release.artifacts`), then run `emdash-plugin update-package --yes` for `sections`.
+   - Track release approval (`waiting for checks` -> `listing-passed`, required before `icon`/`banner`/`screenshots` appear publicly) with `emdash-plugin info plugins.fastblog.cc <slug> --version <ver> --watch`.
+6. **Flagship `fastblog.cc` Auto-Sync**: Complete Rule 55 (catalog, 8-locale E-E-A-T guide, `shop_products`, deploy & CF cache purge) in the same delivery.
