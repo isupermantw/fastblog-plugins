@@ -1,0 +1,55 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "digital-store-lite",
+	"name": "Digital Store Lite",
+	"description": "Zero-permission EmDash Digital Store: KV product catalog, Stripe/Gumroad/payment links, 1-line storefront embed, 8-locale UI & 4 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"commerce",
+		"store",
+		"digital-products",
+		"checkout",
+		"mcp"
+	],
+	"capabilities": [],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/store",
+				"label": "Digital Store",
+				"icon": "shopping-bag"
+			}
+		],
+		"settingsSchema": {
+			"defaultCurrency": {
+				"type": "select",
+				"label": "Default Currency",
+				"description": "Currency symbol displayed on product cards.",
+				"default": "USD",
+				"options": [
+					{ "value": "USD", "label": "USD ($)" },
+					{ "value": "TWD", "label": "TWD (NT$)" },
+					{ "value": "EUR", "label": "EUR (€)" },
+					{ "value": "JPY", "label": "JPY (¥)" }
+				]
+			},
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate copy-ready 1-line storefront embed snippets.",
+				"placeholder": "https://example.com"
+			}
+		}
+	}
+}

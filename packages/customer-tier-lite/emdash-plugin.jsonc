@@ -1,0 +1,55 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "customer-tier-lite",
+	"name": "Customer Tier & VIP Ledger Lite",
+	"description": "Zero-permission EmDash Customer Tier CRM: auto VIP/Gold/Silver/Bronze segmentation, purchase ledger, safe CSV, 8-locale UI & 4 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"crm",
+		"customer-tier",
+		"rfm",
+		"vip",
+		"mcp"
+	],
+	"capabilities": [],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/customer-tiers",
+				"label": "Customer Tiers",
+				"icon": "crown"
+			}
+		],
+		"settingsSchema": {
+			"vipThreshold": {
+				"type": "number",
+				"label": "VIP Tier Spend Threshold",
+				"description": "Total cumulative spend required to qualify as VIP.",
+				"default": 500
+			},
+			"goldThreshold": {
+				"type": "number",
+				"label": "Gold Tier Spend Threshold",
+				"description": "Total cumulative spend required to qualify as Gold.",
+				"default": 200
+			},
+			"silverThreshold": {
+				"type": "number",
+				"label": "Silver Tier Spend Threshold",
+				"description": "Total cumulative spend required to qualify as Silver.",
+				"default": 50
+			}
+		}
+	}
+}

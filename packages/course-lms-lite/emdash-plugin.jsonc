@@ -1,0 +1,43 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "course-lms-lite",
+	"name": "Course LMS Lite",
+	"description": "Zero-permission EmDash Course LMS: mini-course player, Publit.io/YouTube/MP4 lessons, progress bar, 1-line embed, 8-locale UI & 4 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"lms",
+		"course",
+		"education",
+		"video",
+		"mcp"
+	],
+	"capabilities": [],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/courses-lite",
+				"label": "Course LMS",
+				"icon": "graduation-cap"
+			}
+		],
+		"settingsSchema": {
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate copy-ready 1-line course player embed snippets.",
+				"placeholder": "https://example.com"
+			}
+		}
+	}
+}
