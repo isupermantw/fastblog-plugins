@@ -1,0 +1,70 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "newsletter-emailit-byok",
+	"name": "Newsletter & Broadcasts (Emailit BYOK)",
+	"description": "Emailit BYOK Newsletter for EmDash: double opt-in embed, KV subscribers, broadcasts, 8-locale UI & 5 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"newsletter",
+		"email",
+		"emailit",
+		"broadcast",
+		"mcp"
+	],
+	"capabilities": [
+		"network:request"
+	],
+	"allowedHosts": [
+		"api.emailit.com"
+	],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/newsletter",
+				"label": "Newsletter",
+				"icon": "mail"
+			}
+		],
+		"settingsSchema": {
+			"emailitApiKey": {
+				"type": "secret",
+				"label": "Emailit API Key (BYOK)",
+				"description": "Encrypted by EmDash host and sent exclusively to api.emailit.com."
+			},
+			"fromEmail": {
+				"type": "string",
+				"label": "Verified Sender Email",
+				"description": "Verified sender address on your Emailit domain (e.g. newsletter@example.com).",
+				"default": ""
+			},
+			"fromName": {
+				"type": "string",
+				"label": "Sender Name",
+				"description": "Display name shown in subscriber inboxes.",
+				"default": "Newsletter"
+			},
+			"doubleOptIn": {
+				"type": "boolean",
+				"label": "Require Double Opt-In",
+				"description": "Send an HMAC-signed confirmation link before marking subscribers as active.",
+				"default": true
+			},
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used for confirmation, unsubscribe, and embed URLs (e.g. https://example.com).",
+				"placeholder": "https://example.com"
+			}
+		}
+	}
+}

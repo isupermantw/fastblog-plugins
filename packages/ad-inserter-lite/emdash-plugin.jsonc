@@ -1,0 +1,49 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "ad-inserter-lite",
+	"name": "Ad Inserter Lite",
+	"description": "Zero-permission EmDash Ad Inserter: top/mid/bottom ad slots, device targeting, 1-line embed, 8-locale UI & 4 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"ads",
+		"ad-inserter",
+		"monetization",
+		"banner",
+		"mcp"
+	],
+	"capabilities": [],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/ads",
+				"label": "Ad Inserter",
+				"icon": "megaphone"
+			}
+		],
+		"settingsSchema": {
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate your 1-line ad injector snippet (e.g. https://example.com).",
+				"placeholder": "https://example.com"
+			},
+			"articleSelector": {
+				"type": "string",
+				"label": "Article Container CSS Selector",
+				"description": "CSS selector for your article body where top, after-paragraph, and bottom ads inject.",
+				"default": "article, main"
+			}
+		}
+	}
+}

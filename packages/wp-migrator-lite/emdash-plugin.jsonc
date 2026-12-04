@@ -1,0 +1,56 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "wp-migrator-lite",
+	"name": "WP Migrator Lite (WXR to EmDash)",
+	"description": "Zero-network WordPress WXR importer for EmDash: PortableText conversion, 20-post batches, 301 CSV, 8-locale UI & 3 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"wordpress",
+		"migration",
+		"wxr",
+		"importer",
+		"mcp"
+	],
+	"capabilities": [
+		"content:read",
+		"content:write"
+	],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/wp-migrator",
+				"label": "WP Migrator",
+				"icon": "import"
+			}
+		],
+		"settingsSchema": {
+			"targetCollection": {
+				"type": "string",
+				"label": "Target EmDash Collection",
+				"description": "Collection slug where imported WordPress posts are created (default: posts).",
+				"default": "posts"
+			},
+			"defaultStatus": {
+				"type": "select",
+				"label": "Imported Post Status",
+				"description": "Keep as draft for review before publishing.",
+				"default": "draft",
+				"options": [
+					{ "value": "draft", "label": "Draft (Recommended)" },
+					{ "value": "published", "label": "Published" }
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,43 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "evergreen-webinar-lite",
+	"name": "Evergreen Webinar Lite",
+	"description": "Zero-permission Evergreen Webinar for EmDash: registration gate, video room, timed CTA reveal, 8-locale UI & 4 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"webinar",
+		"evergreen",
+		"funnel",
+		"video",
+		"mcp"
+	],
+	"capabilities": [],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/webinars",
+				"label": "Evergreen Webinars",
+				"icon": "video"
+			}
+		],
+		"settingsSchema": {
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate copy-ready 1-line webinar room embed snippets (e.g. https://example.com).",
+				"placeholder": "https://example.com"
+			}
+		}
+	}
+}

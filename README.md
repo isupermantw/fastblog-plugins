@@ -17,6 +17,12 @@ Every plugin features:
 - [`packages/video-gallery-publitio`](./packages/video-gallery-publitio) (`v0.2.0`): **Video Gallery — Publit.io BYOK (`video-gallery-publitio`)** — Minimal-permission (`allowedHosts: ["api.publit.io"]`) responsive video gallery with 1-click Publit.io folder sync ([sign up at Publit.io](https://publit.io?ref=eric-tung32)), single-use signed upload URLs, 1-line embed snippet, 8-locale UI, and 4 MCP tools.
 - [`packages/contact-form-byok`](./packages/contact-form-byok) (`v0.2.0`): **Contact Form & Inbox — Emailit BYOK (`contact-form-byok`)** — Minimal-permission (`api.emailit.com`, `challenges.cloudflare.com`) 8-locale auto-localized contact form, Cloudflare Turnstile & honeypot anti-spam, Block Kit inbox, formula-safe CSV export, and 5 MCP tools.
 
+### Wave 2 (New MIT Sandbox Plugins)
+- [`packages/ad-inserter-lite`](./packages/ad-inserter-lite) (`v0.1.0`): **Ad Inserter Lite (`ad-inserter-lite`)** — Zero-permission (`capabilities: []`) ad slot manager (top / after-paragraph / bottom), device targeting (`all`/`desktop`/`mobile`), 1-line embed script, 8-locale UI, and 4 MCP tools.
+- [`packages/newsletter-emailit-byok`](./packages/newsletter-emailit-byok) (`v0.1.0`): **Newsletter & Broadcasts — Emailit BYOK (`newsletter-emailit-byok`)** — Minimal-permission (`allowedHosts: ["api.emailit.com"]`) standalone newsletter with double opt-in, 1-line signup embed, KV subscriber manager, broadcast sender with RFC 8058 unsubscribe, 8-locale UI, and 5 MCP tools.
+- [`packages/wp-migrator-lite`](./packages/wp-migrator-lite) (`v0.1.0`): **WP Migrator Lite (`wp-migrator-lite`)** — Zero-network (`allowedHosts: []`) WordPress WXR XML importer converting HTML to PortableText AST, up to 20 posts/batch with slug deduplication, 301 redirect CSV generator, 8-locale UI, and 3 MCP tools.
+- [`packages/evergreen-webinar-lite`](./packages/evergreen-webinar-lite) (`v0.1.0`): **Evergreen Webinar Lite (`evergreen-webinar-lite`)** — Zero-permission (`capabilities: []`) evergreen webinar funnel with registration gate, Publit.io ([sign up](https://publit.io?ref=eric-tung32)) / YouTube / MP4 watch room, timed CTA reveal, KV registrants, 8-locale UI, and 4 MCP tools.
+
 ## Publisher Identity & Domain Handle
 
 - **Permanent Publisher DID**: `did:plc:776f7xdpfb7dj5ti2l3au3ga`
