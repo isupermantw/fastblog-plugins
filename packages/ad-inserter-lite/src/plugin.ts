@@ -116,6 +116,7 @@ async function renderAdmin(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-ad-inserter-lite",
 		checklist: [
 			{ done: Boolean(settings.siteOrigin), label: "Site Origin", detail: settings.siteOrigin || "Set Public Site Origin in Settings" },
 			{ done: slots.length > 0, label: t("stats.total"), detail: `${slots.length} slot(s)` },

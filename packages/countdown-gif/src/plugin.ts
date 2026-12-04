@@ -355,6 +355,7 @@ async function renderAdminDashboard(
 			activeStep: guideState.activeStep,
 			checklistCollapsed: guideState.checklistCollapsed,
 			locale: uiLocale,
+			videoGuideUrl: "https://fastblog.cc/videos/sandbox-countdown-gif",
 			checklist: [
 				{
 					done: Boolean(defaults.siteOrigin),

@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/countdown-gif",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Free animated GIF countdown timers for newsletters, Evergreen deadline redirects, 8-locale UI & AI MCP tools for EmDash CMS.",
   "license": "MIT",
   "type": "module",
