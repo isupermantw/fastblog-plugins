@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/wp-migrator-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-network EmDash Sandbox WordPress WXR Migrator Lite: parse WordPress XML exports into PortableText AST, batch import posts, generate 301 redirect CSV, 8-locale UI & 3 MCP tools.",
   "license": "MIT",
   "type": "module",

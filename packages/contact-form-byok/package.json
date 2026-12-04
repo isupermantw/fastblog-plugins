@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/contact-form-byok",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Open-source EmDash Sandbox Contact Form (Emailit BYOK): 8-locale UI, Cloudflare Turnstile & honeypot anti-spam, Block Kit inbox dashboard, 1-line embed script, CSV export & 5 MCP tools.",
   "license": "MIT",
   "type": "module",

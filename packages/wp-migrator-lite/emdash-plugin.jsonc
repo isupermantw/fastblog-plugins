@@ -47,10 +47,61 @@
 				"description": "Keep as draft for review before publishing.",
 				"default": "draft",
 				"options": [
-					{ "value": "draft", "label": "Draft (Recommended)" },
-					{ "value": "published", "label": "Published" }
+					{
+						"value": "draft",
+						"label": "Draft (Recommended)"
+					},
+					{
+						"value": "published",
+						"label": "Published"
+					}
 				]
 			}
+		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/screen-1-overview.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-2-workspace.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-3-guided-tour.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-4-details.png",
+					"lang": "en"
+				}
+			]
 		}
 	}
 }

@@ -194,6 +194,7 @@ async function renderAdmin(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-newsletter-emailit-byok",
 		checklist: [
 			{ done: Boolean(settings.apiKey && settings.fromEmail), label: "Emailit BYOK", detail: settings.fromEmail || "Set API key & sender in Settings" },
 			{ done: Boolean(settings.siteOrigin), label: "Site Origin", detail: settings.siteOrigin || "Set Public Site Origin in Settings" },

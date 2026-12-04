@@ -112,6 +112,7 @@ async function renderAdmin(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-digital-store-lite",
 		checklist: [
 			{ done: Boolean(settings.siteOrigin), label: "Site Origin", detail: settings.siteOrigin || "Set Public Site Origin in Settings" },
 			{ done: products.length > 0, label: t("stats.products"), detail: `${products.length} product(s)` },

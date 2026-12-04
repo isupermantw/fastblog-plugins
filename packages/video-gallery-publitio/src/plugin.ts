@@ -206,6 +206,7 @@ async function renderAdminDashboard(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-video-gallery-publitio",
 		checklist: [
 			{ label: t("guide.step1"), detail: t("empty.desc"), done: configured },
 			{ label: t("guide.step2"), detail: t("btn.syncNow"), done: catalog.videos.length > 0 },

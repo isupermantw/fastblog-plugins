@@ -132,6 +132,7 @@ async function renderAdmin(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-evergreen-webinar-lite",
 		checklist: [
 			{ done: Boolean(origin), label: "Site Origin", detail: origin || "Set Public Site Origin in Settings" },
 			{ done: webinars.length > 0, label: t("stats.webinars"), detail: `${webinars.length} webinar(s)` },

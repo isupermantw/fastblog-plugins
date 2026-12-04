@@ -70,10 +70,22 @@
 				"description": "Structured JSON Schema model used for translation.",
 				"default": "gpt-6-luna",
 				"options": [
-					{ "value": "gpt-6-luna", "label": "GPT-6 Luna (Recommended)" },
-					{ "value": "gpt-4o-mini", "label": "GPT-4o mini" },
-					{ "value": "gpt-5-mini", "label": "GPT-5 mini" },
-					{ "value": "gpt-4.1-mini", "label": "GPT-4.1 mini" }
+					{
+						"value": "gpt-6-luna",
+						"label": "GPT-6 Luna (Recommended)"
+					},
+					{
+						"value": "gpt-4o-mini",
+						"label": "GPT-4o mini"
+					},
+					{
+						"value": "gpt-5-mini",
+						"label": "GPT-5 mini"
+					},
+					{
+						"value": "gpt-4.1-mini",
+						"label": "GPT-4.1 mini"
+					}
 				]
 			},
 			"customModel": {
@@ -100,10 +112,22 @@
 				"description": "Editorial writing style applied to translated content.",
 				"default": "natural",
 				"options": [
-					{ "value": "natural", "label": "Natural Editorial" },
-					{ "value": "professional", "label": "Professional" },
-					{ "value": "casual", "label": "Casual & Friendly" },
-					{ "value": "technical", "label": "Technical Precision" }
+					{
+						"value": "natural",
+						"label": "Natural Editorial"
+					},
+					{
+						"value": "professional",
+						"label": "Professional"
+					},
+					{
+						"value": "casual",
+						"label": "Casual & Friendly"
+					},
+					{
+						"value": "technical",
+						"label": "Technical Precision"
+					}
 				]
 			},
 			"autoPublish": {
@@ -118,11 +142,65 @@
 				"description": "Use none for fastest low-cost translation.",
 				"default": "none",
 				"options": [
-					{ "value": "none", "label": "None (Fastest & Lowest Cost)" },
-					{ "value": "low", "label": "Low" },
-					{ "value": "medium", "label": "Medium" }
+					{
+						"value": "none",
+						"label": "None (Fastest & Lowest Cost)"
+					},
+					{
+						"value": "low",
+						"label": "Low"
+					},
+					{
+						"value": "medium",
+						"label": "Medium"
+					}
 				]
 			}
+		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/screen-1-overview.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-2-workspace.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-3-guided-tour.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-4-details.png",
+					"lang": "en"
+				}
+			]
 		}
 	}
 }

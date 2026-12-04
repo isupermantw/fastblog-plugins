@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/customer-tier-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-permission EmDash Sandbox Customer Tier & VIP Ledger Lite: auto-tiered VIP/Gold/Silver/Bronze RFM segmentation, purchase ledger, formula-safe CSV export, 8-locale UI & 4 MCP tools.",
   "license": "MIT",
   "type": "module",

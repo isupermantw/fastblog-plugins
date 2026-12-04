@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/digital-store-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-permission EmDash Sandbox Digital Store Lite: KV digital product catalog, external checkout links (Stripe/Gumroad/NewebPay), 1-line storefront embed, 8-locale UI & 4 MCP tools.",
   "license": "MIT",
   "type": "module",

@@ -139,6 +139,7 @@ async function renderAdmin(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-customer-tier-lite",
 		checklist: [
 			{ done: true, label: "Tier Thresholds", detail: `VIP >= ${thresholds.vip} · Gold >= ${thresholds.gold} · Silver >= ${thresholds.silver}` },
 			{ done: customers.length > 0, label: t("stats.customers"), detail: `${customers.length} customer(s)` },

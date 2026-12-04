@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/newsletter-emailit-byok",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open-source EmDash Sandbox Newsletter (Emailit BYOK): double opt-in signup embed, KV subscriber manager, broadcast sender, 8-locale UI & 5 MCP tools.",
   "license": "MIT",
   "type": "module",

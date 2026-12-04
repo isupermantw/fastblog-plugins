@@ -38,10 +38,22 @@
 				"description": "Currency symbol displayed on product cards.",
 				"default": "USD",
 				"options": [
-					{ "value": "USD", "label": "USD ($)" },
-					{ "value": "TWD", "label": "TWD (NT$)" },
-					{ "value": "EUR", "label": "EUR (€)" },
-					{ "value": "JPY", "label": "JPY (¥)" }
+					{
+						"value": "USD",
+						"label": "USD ($)"
+					},
+					{
+						"value": "TWD",
+						"label": "TWD (NT$)"
+					},
+					{
+						"value": "EUR",
+						"label": "EUR (€)"
+					},
+					{
+						"value": "JPY",
+						"label": "JPY (¥)"
+					}
 				]
 			},
 			"siteOrigin": {
@@ -50,6 +62,51 @@
 				"description": "Base HTTPS origin used to generate copy-ready 1-line storefront embed snippets.",
 				"placeholder": "https://example.com"
 			}
+		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/screen-1-overview.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-2-workspace.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-3-guided-tour.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-4-frontend.png",
+					"lang": "en"
+				}
+			]
 		}
 	}
 }

@@ -125,6 +125,7 @@ async function renderAdmin(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-course-lms-lite",
 		checklist: [
 			{ done: Boolean(origin), label: "Site Origin", detail: origin || "Set Public Site Origin in Settings" },
 			{ done: courses.length > 0, label: t("stats.courses"), detail: `${courses.length} course(s)` },

@@ -557,6 +557,7 @@ async function renderAdminDashboard(
 			activeStep: guideState.activeStep,
 			checklistCollapsed: guideState.checklistCollapsed,
 			locale: uiLocale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-fastblog-i18n-byok",
 			checklist: [
 				{
 					done: Boolean(settings.openaiApiKey),

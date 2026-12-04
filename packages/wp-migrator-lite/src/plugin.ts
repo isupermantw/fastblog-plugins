@@ -137,6 +137,7 @@ async function renderAdmin(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-wp-migrator-lite",
 		checklist: [
 			{ done: history.length > 0, label: t("mode.dryrun"), detail: `${history.length} run(s)` },
 			{ done: totalImported > 0, label: t("stats.imported"), detail: `${totalImported} post(s)` },

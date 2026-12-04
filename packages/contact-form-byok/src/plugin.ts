@@ -323,6 +323,7 @@ async function renderAdminDashboard(
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
 		locale: loc,
+		videoGuideUrl: "https://fastblog.cc/videos/sandbox-contact-form-byok",
 		checklist: [
 			{ label: t("chk.1"), detail: t("guide.c1.body"), done: Boolean(settings.emailitApiKey && settings.notifyEmail) },
 			{ label: t("chk.2"), detail: t("guide.c2.body"), done: Boolean(settings.siteOrigin) },
