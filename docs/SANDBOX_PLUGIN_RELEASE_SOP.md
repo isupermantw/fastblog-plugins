@@ -122,7 +122,8 @@ emdash-plugin update-package --yes
 ```
 
 ### 軌道 B：Provenance OIDC 委派發布（已綁定 GitHub Actions `.github/workflows/emdash-release.yml` 之外掛）
-直接執行 `emdash-plugin publish` 會被市集以 Provenance 保護拒絕，請改走 Git Tag 觸發發布流程：
+- **前置強制檢查（Public 公開倉庫要求）**：EmDash Build Provenance Attestation 目前僅支援 **Public 公開 GitHub 倉庫**（Private／Internal 倉庫會在 `Check repository visibility` 步驟直接失敗）。Push Tag 前請務必確認 `isupermantw/fastblog-plugins` 為 **Public** 且 `git ls-files` 不含任何 `.env`／密鑰／憑證檔案。
+- 直接執行 `emdash-plugin publish` 會被市集以 Provenance 保護拒絕，請改走 Git Tag 觸發發布流程：
 ```powershell
 cd E:\fastblog-plugins
 # 1. 遞增 package.json 與 emdash-plugin.jsonc 的 patch/minor 版本號並 commit
