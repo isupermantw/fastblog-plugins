@@ -18,6 +18,7 @@ import {
 	buildGuideKitBlocks,
 	buildLocaleSwitcherMenu,
 	formatUiTemplate,
+	getDefaultGuideKitLabels,
 	handleGuideKitAction,
 	loadGuideKitState,
 	resolveSandboxUiLocale,
@@ -321,6 +322,7 @@ async function renderAdminDashboard(
 	const guideBlocks = buildGuideKitBlocks({
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
+		locale: loc,
 		checklist: [
 			{ label: t("chk.1"), detail: t("guide.c1.body"), done: Boolean(settings.emailitApiKey && settings.notifyEmail) },
 			{ label: t("chk.2"), detail: t("guide.c2.body"), done: Boolean(settings.siteOrigin) },
@@ -337,18 +339,7 @@ async function renderAdminDashboard(
 			{ q: t("guide.c1.title"), a: t("guide.c1.body") },
 			{ q: t("guide.c3.title"), a: t("guide.c3.body") },
 		],
-		labels: {
-			checklistTitle: "Quick Setup Checklist",
-			progressLabel: "{done}/{total}",
-			tourButtonLabel: "Start Guide",
-			replayButtonLabel: "Replay Guide",
-			stepBadgePrefix: "Step",
-			prevLabel: "Back",
-			nextLabel: "Next",
-			finishLabel: "Done",
-			closeLabel: "Close",
-			faqTitle: "FAQ",
-		},
+		labels: getDefaultGuideKitLabels(loc),
 	});
 
 	const columns: TableColumn[] = [

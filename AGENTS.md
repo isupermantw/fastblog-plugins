@@ -3,7 +3,7 @@
 - **Publisher Identity**: `@plugins.fastblog.cc` (`did:plc:776f7xdpfb7dj5ti2l3au3ga`)
 - **Registry URL**: `https://plugins.emdashcms.com/plugins/@plugins.fastblog.cc`
 - **SSH Push Command on Windows**: Always use `GIT_SSH_COMMAND='"C:/Program Files/Git/usr/bin/ssh.exe" -o BatchMode=yes' git push ssh main` (and tags).
-- **Packages**: Listed in `fastblog-plugins.json` and living under `packages/<slug>/`. Every new package must include full 6-locale UI (`zh-TW`, `zh-CN`, `en`, `ja`, `ko`, `es`), `BlockGuideKit` interactive onboarding, `tests/` unit checks, and pass `pnpm build && pnpm typecheck && pnpm test && pnpm validate`.
+- **Packages**: Listed in `fastblog-plugins.json` and living under `packages/<slug>/`. Every new or upgraded package must include full **8-locale UI** (`zh-TW`, `zh-CN`, `en`, `ja`, `ko`, `es`, `fr`, `de`), `BlockGuideKit` interactive onboarding + zero-permission `fastblog.cc/videos` video guide link, `tests/` unit checks, and pass `pnpm build && pnpm typecheck && pnpm test && pnpm validate && pnpm bundle` (<= 256 KB decompressed).
 
 ## Mandatory Dual-Track EmDash Plugin Development Covenant (Rule 56)
 

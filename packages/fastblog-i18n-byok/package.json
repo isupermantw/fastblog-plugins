@@ -1,7 +1,7 @@
 {
   "name": "@fastblog/i18n-byok",
-  "version": "0.1.0",
-  "description": "AI Multilingual Translator (OpenAI BYOK) for EmDash CMS: PortableText AST preservation, /translate Workbench, Editor Panel, Glossary, Taxonomy Translation & 6 MCP tools.",
+  "version": "0.2.0",
+  "description": "AI Multilingual Translator (OpenAI BYOK) for EmDash CMS: 8-locale UI, PortableText AST preservation, /translate Workbench, Editor Panel, Glossary, Taxonomy Translation & 6 MCP tools.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.mjs",

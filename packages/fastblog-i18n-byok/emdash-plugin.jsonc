@@ -2,7 +2,7 @@
 	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
 	"slug": "fastblog-i18n-byok",
 	"name": "AI Multilingual Translator (OpenAI BYOK)",
-	"description": "OpenAI BYOK translator for EmDash: lossless PortableText translation, workbench, editor panel, glossary, 6-locale UI & 6 MCP tools.",
+	"description": "OpenAI BYOK translator for EmDash: lossless PortableText translation, workbench, editor panel, glossary, 8-locale UI & 6 MCP tools.",
 	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
 	"license": "MIT",
 	"author": {

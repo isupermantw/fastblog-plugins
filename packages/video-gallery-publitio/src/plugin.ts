@@ -18,6 +18,7 @@ import {
 	buildGuideKitBlocks,
 	buildLocaleSwitcherMenu,
 	formatUiTemplate,
+	getDefaultGuideKitLabels,
 	handleGuideKitAction,
 	loadGuideKitState,
 	resolveSandboxUiLocale,
@@ -204,6 +205,7 @@ async function renderAdminDashboard(
 	const guideBlocks = buildGuideKitBlocks({
 		activeStep: guideState.activeStep,
 		checklistCollapsed: guideState.checklistCollapsed,
+		locale,
 		checklist: [
 			{ label: t("guide.step1"), detail: t("empty.desc"), done: configured },
 			{ label: t("guide.step2"), detail: t("btn.syncNow"), done: catalog.videos.length > 0 },
@@ -218,18 +220,7 @@ async function renderAdminDashboard(
 			{ q: "Does this expose Publit.io API Secret to browsers?", a: "No. All signatures are generated server-side inside the EmDash Sandbox." },
 			{ q: "Does it require FastBlog Pro?", a: "No. This is a standalone MIT open-source Publit.io BYOK plugin for any EmDash v1.5+ site." },
 		],
-		labels: {
-			checklistTitle: "Quick Setup Checklist",
-			progressLabel: "{done}/{total}",
-			tourButtonLabel: "Start Guide",
-			replayButtonLabel: "Replay Guide",
-			stepBadgePrefix: "Step",
-			prevLabel: "Back",
-			nextLabel: "Next",
-			finishLabel: "Done",
-			closeLabel: "Close",
-			faqTitle: "FAQ",
-		},
+		labels: getDefaultGuideKitLabels(locale),
 	});
 
 	const lastSyncLabel = catalog.lastSyncedAt

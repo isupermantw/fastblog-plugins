@@ -556,6 +556,7 @@ async function renderAdminDashboard(
 		...buildGuideKitBlocks({
 			activeStep: guideState.activeStep,
 			checklistCollapsed: guideState.checklistCollapsed,
+			locale: uiLocale,
 			checklist: [
 				{
 					done: Boolean(settings.openaiApiKey),

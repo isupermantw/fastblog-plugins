@@ -2,7 +2,7 @@
 	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
 	"slug": "contact-form-byok",
 	"name": "Contact Form & Inbox (Emailit BYOK)",
-	"description": "Sandboxed EmDash contact form (Emailit BYOK): 6-locale embed, Turnstile anti-spam, Block Kit inbox, CSV & 5 MCP tools.",
+	"description": "Sandboxed EmDash contact form (Emailit BYOK): 8-locale embed, Turnstile anti-spam, Block Kit inbox, CSV & 5 MCP tools.",
 	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
 	"license": "MIT",
 	"author": {

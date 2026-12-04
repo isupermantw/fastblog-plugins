@@ -2,7 +2,7 @@
 	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
 	"slug": "countdown-gif",
 	"name": "Countdown GIF & Evergreen Timer",
-	"description": "Zero-permission animated GIF89a countdown timers for emails, Evergreen deadline 302 redirects, Block Kit dashboard, and AI MCP tools.",
+	"description": "Zero-permission animated GIF89a countdown timers for emails, Evergreen 302 redirects, 8-locale Block Kit studio & AI MCP tools.",
 	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
 	"license": "MIT",
 	"author": {

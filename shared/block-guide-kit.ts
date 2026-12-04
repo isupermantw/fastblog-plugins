@@ -7,7 +7,7 @@ import {
 	type MenuElement,
 } from "@emdash-cms/blocks/server";
 
-export const SUPPORTED_UI_LOCALES = ["zh-TW", "zh-CN", "en", "ja", "ko", "es"] as const;
+export const SUPPORTED_UI_LOCALES = ["zh-TW", "zh-CN", "en", "ja", "ko", "es", "fr", "de"] as const;
 export type SupportedUiLocale = (typeof SUPPORTED_UI_LOCALES)[number];
 
 export const UI_LOCALE_LABELS: Record<SupportedUiLocale, string> = {
@@ -17,7 +17,155 @@ export const UI_LOCALE_LABELS: Record<SupportedUiLocale, string> = {
 	ja: "日本語",
 	ko: "한국어",
 	es: "Español",
+	fr: "Français",
+	de: "Deutsch",
 };
+
+const VIDEO_GUIDE_LABELS: Record<SupportedUiLocale, string> = {
+	"zh-TW": "🎬 觀看教學影片",
+	"zh-CN": "🎬 观看教学视频",
+	en: "🎬 Video Guide",
+	ja: "🎬 動画ガイド",
+	ko: "🎬 동영상 가이드",
+	es: "🎬 Video guía",
+	fr: "🎬 Vidéo guide",
+	de: "🎬 Video-Guide",
+};
+
+export const DEFAULT_FASTBLOG_VIDEOS_URL = "https://fastblog.cc/videos";
+
+export function getVideoGuideButtonLabel(locale: SupportedUiLocale): string {
+	return VIDEO_GUIDE_LABELS[locale] || VIDEO_GUIDE_LABELS.en;
+}
+
+export function buildVideoGuideLinkElement(
+	locale: SupportedUiLocale,
+	videoUrl = DEFAULT_FASTBLOG_VIDEOS_URL,
+	customLabel?: string,
+) {
+	return elements.link(
+		customLabel || getVideoGuideButtonLabel(locale),
+		{ kind: "external", url: videoUrl || DEFAULT_FASTBLOG_VIDEOS_URL },
+		{ appearance: "secondary" },
+	);
+}
+
+const DEFAULT_GUIDE_KIT_LABELS: Record<
+	SupportedUiLocale,
+	{
+		checklistTitle: string;
+		progressLabel: string;
+		tourButtonLabel: string;
+		replayButtonLabel: string;
+		stepBadgePrefix: string;
+		prevLabel: string;
+		nextLabel: string;
+		finishLabel: string;
+		closeLabel: string;
+		faqTitle: string;
+	}
+> = {
+	"zh-TW": {
+		checklistTitle: "🚀 快速開站任務清單",
+		progressLabel: "完成進度",
+		tourButtonLabel: "✨ 啟動互動導覽",
+		replayButtonLabel: "🔁 重播互動導覽",
+		stepBadgePrefix: "步驟",
+		prevLabel: "← 上一步",
+		nextLabel: "下一步 →",
+		finishLabel: "✅ 完成導覽",
+		closeLabel: "關閉",
+		faqTitle: "❓ 常見問題與欄位說明",
+	},
+	"zh-CN": {
+		checklistTitle: "🚀 快速上手任务清单",
+		progressLabel: "完成进度",
+		tourButtonLabel: "✨ 启动互动导览",
+		replayButtonLabel: "🔁 重播互动导览",
+		stepBadgePrefix: "步骤",
+		prevLabel: "← 上一步",
+		nextLabel: "下一步 →",
+		finishLabel: "✅ 完成导览",
+		closeLabel: "关闭",
+		faqTitle: "❓ 常见问题与字段说明",
+	},
+	en: {
+		checklistTitle: "🚀 Quick-Start Checklist",
+		progressLabel: "Progress",
+		tourButtonLabel: "✨ Start Guided Tour",
+		replayButtonLabel: "🔁 Replay Guided Tour",
+		stepBadgePrefix: "Step",
+		prevLabel: "← Back",
+		nextLabel: "Next →",
+		finishLabel: "✅ Finish Tour",
+		closeLabel: "Close",
+		faqTitle: "❓ FAQ & Field Notes",
+	},
+	ja: {
+		checklistTitle: "🚀 クイックスタートチェックリスト",
+		progressLabel: "進捗",
+		tourButtonLabel: "✨ ガイドツアーを開始",
+		replayButtonLabel: "🔁 ツアーを再生",
+		stepBadgePrefix: "ステップ",
+		prevLabel: "← 戻る",
+		nextLabel: "次へ →",
+		finishLabel: "✅ 完了",
+		closeLabel: "閉じる",
+		faqTitle: "❓ よくある質問と項目説明",
+	},
+	ko: {
+		checklistTitle: "🚀 빠른 시작 체크리스트",
+		progressLabel: "진행률",
+		tourButtonLabel: "✨ 인터랙티브 가이드 시작",
+		replayButtonLabel: "🔁 가이드 다시 보기",
+		stepBadgePrefix: "단계",
+		prevLabel: "← 이전",
+		nextLabel: "다음 →",
+		finishLabel: "✅ 가이드 완료",
+		closeLabel: "닫기",
+		faqTitle: "❓ 자주 묻는 질문 및 필드 안내",
+	},
+	es: {
+		checklistTitle: "🚀 Lista de inicio rápido",
+		progressLabel: "Progreso",
+		tourButtonLabel: "✨ Iniciar recorrido guiado",
+		replayButtonLabel: "🔁 Repetir recorrido",
+		stepBadgePrefix: "Paso",
+		prevLabel: "← Anterior",
+		nextLabel: "Siguiente →",
+		finishLabel: "✅ Finalizar",
+		closeLabel: "Cerrar",
+		faqTitle: "❓ Preguntas frecuentes y notas",
+	},
+	fr: {
+		checklistTitle: "🚀 Liste de démarrage rapide",
+		progressLabel: "Progression",
+		tourButtonLabel: "✨ Démarrer la visite guidée",
+		replayButtonLabel: "🔁 Rejouer la visite",
+		stepBadgePrefix: "Étape",
+		prevLabel: "← Précédent",
+		nextLabel: "Suivant →",
+		finishLabel: "✅ Terminer",
+		closeLabel: "Fermer",
+		faqTitle: "❓ FAQ et notes des champs",
+	},
+	de: {
+		checklistTitle: "🚀 Schnellstart-Checkliste",
+		progressLabel: "Fortschritt",
+		tourButtonLabel: "✨ Geführte Tour starten",
+		replayButtonLabel: "🔁 Tour wiederholen",
+		stepBadgePrefix: "Schritt",
+		prevLabel: "← Zurück",
+		nextLabel: "Weiter →",
+		finishLabel: "✅ Tour abschließen",
+		closeLabel: "Schließen",
+		faqTitle: "❓ FAQ & Feldhinweise",
+	},
+};
+
+export function getDefaultGuideKitLabels(locale: SupportedUiLocale) {
+	return DEFAULT_GUIDE_KIT_LABELS[locale] || DEFAULT_GUIDE_KIT_LABELS.en;
+}
 
 const KV_UI_LOCALE = "ui:locale";
 const KV_GUIDE_STEP = "ui:guide_step";
@@ -35,6 +183,8 @@ export function normalizeSandboxUiLocale(raw?: string | null): SupportedUiLocale
 	if (v.startsWith("ja")) return "ja";
 	if (v.startsWith("ko")) return "ko";
 	if (v.startsWith("es")) return "es";
+	if (v.startsWith("fr")) return "fr";
+	if (v.startsWith("de")) return "de";
 	return "en";
 }
 
@@ -165,6 +315,8 @@ export interface BuildGuideKitOptions {
 	checklist: GuideChecklistItem[];
 	steps: GuideStepItem[];
 	faq: GuideFaqItem[];
+	locale?: SupportedUiLocale;
+	videoGuideUrl?: string;
 	labels: {
 		checklistTitle: string;
 		progressLabel: string;
@@ -245,6 +397,7 @@ export function buildGuideKitBlocks(opts: BuildGuideKitOptions): Block[] {
 							opts.activeStep > 0 ? opts.labels.replayButtonLabel : opts.labels.tourButtonLabel,
 							{ style: "primary" },
 						),
+						buildVideoGuideLinkElement(opts.locale || "en", opts.videoGuideUrl || DEFAULT_FASTBLOG_VIDEOS_URL),
 					],
 					{ blockId: "guide_checklist_actions" },
 				),
