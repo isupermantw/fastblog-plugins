@@ -23,10 +23,13 @@ Every plugin features:
 - [`packages/wp-migrator-lite`](./packages/wp-migrator-lite) (`v0.1.0`): **WP Migrator Lite (`wp-migrator-lite`)** — Zero-network (`allowedHosts: []`) WordPress WXR XML importer converting HTML to PortableText AST, up to 20 posts/batch with slug deduplication, 301 redirect CSV generator, 8-locale UI, and 3 MCP tools.
 - [`packages/evergreen-webinar-lite`](./packages/evergreen-webinar-lite) (`v0.1.0`): **Evergreen Webinar Lite (`evergreen-webinar-lite`)** — Zero-permission (`capabilities: []`) evergreen webinar funnel with registration gate, Publit.io ([sign up](https://publit.io?ref=eric-tung32)) / YouTube / MP4 watch room, timed CTA reveal, KV registrants, 8-locale UI, and 4 MCP tools.
 
-### Wave 3 (Monetization, LMS & CRM — Completing 11 / 11 Plugins)
+### Wave 3 (Monetization, LMS & CRM)
 - [`packages/digital-store-lite`](./packages/digital-store-lite) (`v0.1.0`): **Digital Store Lite (`digital-store-lite`)** — Zero-permission (`capabilities: []`) digital product catalog with Stripe / Gumroad / Payment Link checkout buttons, 1-line responsive storefront grid embed, 8-locale UI, and 4 MCP tools.
 - [`packages/course-lms-lite`](./packages/course-lms-lite) (`v0.1.0`): **Course LMS Lite (`course-lms-lite`)** — Zero-permission (`capabilities: []`) mini-course builder & interactive player with Publit.io ([sign up](https://publit.io?ref=eric-tung32)) / YouTube / MP4 lessons, browser-local progress checklist, 1-line embed, 8-locale UI, and 4 MCP tools.
 - [`packages/customer-tier-lite`](./packages/customer-tier-lite) (`v0.1.0`): **Customer Tier & VIP Ledger Lite (`customer-tier-lite`)** — Zero-permission (`capabilities: []`) customer spend & RFM ledger auto-classifying VIP / Gold / Silver / Bronze tiers, formula-safe CSV export, 8-locale UI, and 4 MCP tools.
+
+### Wave 4 (Landing Page Builder — 12 / 12 Plugins)
+- [`packages/page-builder-lite`](./packages/page-builder-lite) (`v0.1.0`): **Page Builder Lite (`page-builder-lite`)** — Zero-permission (`capabilities: []`) high-conversion landing page composer with 1-click sales & lead presets, 4 curated gradient themes (`ocean`/`emerald`/`obsidian`/`ivory`), 375px mobile-safe 1-line responsive embeds, 8-locale UI, and 4 MCP tools.
 
 ## Publisher Identity & Domain Handle
 

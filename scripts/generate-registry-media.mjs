@@ -98,6 +98,14 @@ export const PLUGIN_MEDIA_SPECS = {
 		accent: "#0ea5e9",
 		bg2: "#0c4a6e",
 	},
+	"page-builder-lite": {
+		title: "Page Builder Lite",
+		tagline: "High-conversion landing page presets, gradient themes & 375px mobile-safe embeds",
+		badge: "0 Permissions · 8 Locales · 4 MCP Tools",
+		emoji: "🎨",
+		accent: "#38bdf8",
+		bg2: "#1e3a8a",
+	},
 };
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));

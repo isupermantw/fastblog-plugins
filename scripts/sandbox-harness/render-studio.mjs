@@ -220,6 +220,41 @@ const PLUGIN_DEMO_SEEDS = {
 			"cust:hana@example.com": { email: "hana@example.com", name: "Hana Kim", totalSpend: 98, orderCount: 2, tier: "Silver", lastNote: "Creator Starter Kit", updatedAt: "2026-12-02T11:00:00.000Z" },
 		},
 	},
+	"page-builder-lite": {
+		label: "Page Builder Lite",
+		settings: { siteOrigin: "http://127.0.0.1:4399" },
+		kv: {
+			"ui:locale": "en",
+			"page:pro-launch-sales": {
+				slug: "pro-launch-sales",
+				title: "Launch High-Converting Landing Pages in 60 Seconds",
+				subtitle: "Edge-native, zero-bloat landing pages engineered for 375px mobile perfection and instant Cloudflare delivery.",
+				ctaLabel: "Get Instant Access →",
+				ctaUrl: "https://fastblog.cc/shop",
+				theme: "ocean",
+				cards: [
+					{ id: "c-1", title: "⚡ Zero-CLS Edge Speed", description: "Renders in milliseconds with zero external stylesheet bloat or layout shifts." },
+					{ id: "c-2", title: "📱 375px Mobile-First Grid", description: "Auto-fit responsive cards guarantee zero horizontal overflow on every phone." },
+					{ id: "c-3", title: "🤖 4 Native MCP Tools", description: "Let Claude or AI agents create, update, and embed landing pages automatically." },
+				],
+				updatedAt: "2026-12-05T08:00:00.000Z",
+			},
+			"page:free-playbook-lead": {
+				slug: "free-playbook-lead",
+				title: "Download the 2026 EmDash Growth Playbook",
+				subtitle: "Discover the exact 5-step funnel architecture used by high-growth independent creators on Cloudflare Edge.",
+				ctaLabel: "Send Me the Free Playbook",
+				ctaUrl: "https://fastblog.cc/plugins",
+				theme: "emerald",
+				cards: [
+					{ id: "c-1", title: "📘 42-Page Actionable Blueprint", description: "Step-by-step checklists covering SEO, newsletter funnels, and digital product launches." },
+					{ id: "c-2", title: "🎯 Proven Copywriting Formulas", description: "High-converting Hero, Proof, and CTA headline templates ready to copy." },
+					{ id: "c-3", title: "🔒 100% Privacy-First", description: "Zero third-party trackers, zero external permissions, pure EmDash Sandbox KV." },
+				],
+				updatedAt: "2026-12-05T07:30:00.000Z",
+			},
+		},
+	},
 };
 
 const instances = new Map();
@@ -494,6 +529,9 @@ function renderAdminShell(slug, label, blockRes) {
 function renderFrontendPreview(slug) {
 	if (slug === "ad-inserter-lite") {
 		return `<!doctype html><html><head><meta charset="utf-8"><title>Ad Inserter Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:40px 20px;color:#0f172a}article{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:36px 40px;line-height:1.75}h1{margin-top:0;font-size:28px}</style></head><body><article><h1>How Serverless Blogs Achieve 99/100 Core Web Vitals</h1><p>Running your CMS on Cloudflare Workers eliminates origin cold-boot latency and delivers static HTML directly from the global edge.</p><p>With EmDash Sandboxed Plugins, you can monetize articles using capability-scoped ad slots without bloating your JavaScript bundle.</p><p>Every banner below and above is injected dynamically by Ad Inserter Lite with zero permissions required.</p></article><script src="/_emdash/api/plugins/ad-inserter-lite/embed-js" defer></script></body></html>`;
+	}
+	if (slug === "page-builder-lite") {
+		return `<!doctype html><html><head><meta charset="utf-8"><title>Page Builder Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f1f5f9;margin:0;padding:36px 24px;color:#0f172a}.wrap{max-width:1040px;margin:0 auto}</style></head><body><div class="wrap"><div data-emdash-page="pro-launch-sales"></div></div><script src="/_emdash/api/plugins/page-builder-lite/embed-js" defer></script></body></html>`;
 	}
 	return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(slug)} — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:48px 24px;color:#0f172a}.card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;text-align:center}</style></head><body><div class="card"><h2>Live Frontend Embed — ${esc(slug)}</h2><div data-emdash-store="default" data-emdash-newsletter="default" data-emdash-webinar="launch-in-15m" data-emdash-course="emdash-quickstart"></div></div><script src="/_emdash/api/plugins/${esc(slug)}/embed-js" defer></script></body></html>`;
 }
