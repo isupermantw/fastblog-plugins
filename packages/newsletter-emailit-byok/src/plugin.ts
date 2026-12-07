@@ -482,6 +482,7 @@ const plugin: SandboxedPlugin = {
 			},
 		}),
 		"mcp-list-subscribers": pluginRoute({
+			public: false,
 			methods: ["POST"],
 			permission: "plugins:manage",
 			request: { body: "json" },
@@ -489,6 +490,7 @@ const plugin: SandboxedPlugin = {
 			handler: async (_routeCtx, ctx) => ({ subscribers: await listSubscribers(ctx) }),
 		}),
 		"mcp-add-subscriber": pluginRoute({
+			public: false,
 			methods: ["POST"],
 			permission: "plugins:manage",
 			request: { body: "json" },
@@ -509,6 +511,7 @@ const plugin: SandboxedPlugin = {
 			},
 		}),
 		"mcp-unsubscribe": pluginRoute({
+			public: false,
 			methods: ["POST"],
 			permission: "plugins:manage",
 			request: { body: "json" },
@@ -524,6 +527,7 @@ const plugin: SandboxedPlugin = {
 			},
 		}),
 		"mcp-send-broadcast": pluginRoute({
+			public: false,
 			methods: ["POST"],
 			permission: "plugins:manage",
 			request: { body: "json" },
@@ -534,6 +538,7 @@ const plugin: SandboxedPlugin = {
 			},
 		}),
 		"mcp-get-stats": pluginRoute({
+			public: false,
 			methods: ["POST"],
 			permission: "plugins:manage",
 			request: { body: "json" },
@@ -555,26 +560,31 @@ const plugin: SandboxedPlugin = {
 				description: "List all newsletter subscribers stored in plugin KV.",
 				route: "mcp-list-subscribers",
 				input: EmptySchema,
+				destructive: false,
 			},
 			add_subscriber: {
 				description: "Add or update a newsletter subscriber.",
 				route: "mcp-add-subscriber",
 				input: AddSubscriberSchema,
+				destructive: false,
 			},
 			unsubscribe: {
 				description: "Mark a subscriber email as unsubscribed.",
 				route: "mcp-unsubscribe",
 				input: EmailOnlySchema,
+				destructive: true,
 			},
 			send_broadcast: {
 				description: "Send an HTML broadcast email via Emailit BYOK to active subscribers (up to 50 per call).",
 				route: "mcp-send-broadcast",
 				input: BroadcastSchema,
+				destructive: true,
 			},
 			get_stats: {
 				description: "Get subscriber counts by status (total, active, pending, unsubscribed).",
 				route: "mcp-get-stats",
 				input: EmptySchema,
+				destructive: false,
 			},
 		},
 	},
