@@ -119,6 +119,7 @@ async function listSubscribers(ctx: PluginContext): Promise<SubscriberRecord[]> 
 }
 
 async function sendEmailit(
+	ctx: PluginContext,
 	apiKey: string,
 	from: string,
 	to: string,
@@ -131,7 +132,7 @@ async function sendEmailit(
 		headers["List-Unsubscribe"] = `<${unsubscribeUrl}>`;
 		headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click";
 	}
-	const res = await fetch("https://api.emailit.com/v2/emails", {
+	const res = await ctx.http.fetch("https://api.emailit.com/v2/emails", {
 		method: "POST",
 		headers: {
 			Authorization: `Bearer ${apiKey}`,
@@ -289,7 +290,7 @@ async function runBroadcast(ctx: PluginContext, subject: string, html: string) {
 		const sig = await signToken(secret, "unsub", sub.email);
 		const unsubUrl = `${base}/_emdash/api/plugins/newsletter-emailit-byok/unsubscribe?email=${encodeURIComponent(sub.email)}&sig=${sig}`;
 		const fullHtml = `${stripDangerousEmailHtml(html)}<hr style="margin:24px 0;border:none;border-top:1px solid #e2e8f0"/><p style="font-size:12px;color:#64748b"><a href="${escapeHtml(unsubUrl)}">Unsubscribe</a></p>`;
-		const res = await sendEmailit(settings.apiKey, fromHeader, sub.email, subject, fullHtml, unsubUrl);
+		const res = await sendEmailit(ctx, settings.apiKey, fromHeader, sub.email, subject, fullHtml, unsubUrl);
 		if (res.ok) sent++;
 		else failed++;
 	}
@@ -360,6 +361,7 @@ const plugin: SandboxedPlugin = {
 					const confirmUrl = `${base}/_emdash/api/plugins/newsletter-emailit-byok/confirm?email=${encodeURIComponent(email)}&sig=${sig}`;
 					const fromHeader = settings.fromName ? `${settings.fromName} <${settings.fromEmail}>` : settings.fromEmail;
 					await sendEmailit(
+						ctx,
 						settings.apiKey,
 						fromHeader,
 						email,
