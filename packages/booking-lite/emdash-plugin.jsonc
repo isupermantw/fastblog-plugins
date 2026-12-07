@@ -1,0 +1,94 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "booking-lite",
+	"name": "Booking Lite",
+	"description": "Zero-permission EmDash Appointment Booking Lite: 1-on-1 scheduling, 375px mobile-safe embeds with .ics download, 8-locale UI & 4 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"booking",
+		"appointments",
+		"scheduling",
+		"calendar",
+		"mcp"
+	],
+	"capabilities": [],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/booking-lite",
+				"label": "Booking Lite",
+				"icon": "calendar"
+			}
+		],
+		"settingsSchema": {
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate copy-ready 1-line booking widget embed snippets.",
+				"placeholder": "https://example.com"
+			},
+			"hostName": {
+				"type": "string",
+				"label": "Host Name",
+				"description": "Display name shown on your public booking widget.",
+				"placeholder": "Consultant"
+			}
+		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/screen-1-overview.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-2-workspace.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-3-guided-tour.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-4-frontend.png",
+					"lang": "en"
+				}
+			]
+		}
+	}
+}
