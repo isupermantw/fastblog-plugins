@@ -26,8 +26,16 @@ import {
 import { NEWSLETTER_LITE_MESSAGES, type NewsletterLiteMsgKey } from "./i18n-messages.js";
 
 const KV_SUB_PREFIX = "sub:";
+const KV_COOLDOWN_PREFIX = "cooldown:";
 const KV_HMAC_KEY = "hmac_secret";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function stripDangerousEmailHtml(raw: string): string {
+	return String(raw || "")
+		.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+		.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, "")
+		.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+}
 
 export interface SubscriberRecord {
 	email: string;
@@ -68,7 +76,7 @@ async function signToken(secret: string, purpose: string, email: string): Promis
 		["sign"],
 	);
 	const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${purpose}:${email}`));
-	return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+	return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 async function verifyToken(secret: string, purpose: string, email: string, token: string): Promise<boolean> {
@@ -280,7 +288,7 @@ async function runBroadcast(ctx: PluginContext, subject: string, html: string) {
 	for (const sub of subs) {
 		const sig = await signToken(secret, "unsub", sub.email);
 		const unsubUrl = `${base}/_emdash/api/plugins/newsletter-emailit-byok/unsubscribe?email=${encodeURIComponent(sub.email)}&sig=${sig}`;
-		const fullHtml = `${html}<hr style="margin:24px 0;border:none;border-top:1px solid #e2e8f0"/><p style="font-size:12px;color:#64748b"><a href="${escapeHtml(unsubUrl)}">Unsubscribe</a></p>`;
+		const fullHtml = `${stripDangerousEmailHtml(html)}<hr style="margin:24px 0;border:none;border-top:1px solid #e2e8f0"/><p style="font-size:12px;color:#64748b"><a href="${escapeHtml(unsubUrl)}">Unsubscribe</a></p>`;
 		const res = await sendEmailit(settings.apiKey, fromHeader, sub.email, subject, fullHtml, unsubUrl);
 		if (res.ok) sent++;
 		else failed++;
@@ -321,10 +329,17 @@ const plugin: SandboxedPlugin = {
 			response: "json",
 			handler: async (routeCtx, ctx) => {
 				const body = (routeCtx.input || {}) as Record<string, unknown>;
+				if (String(body.website || "").trim()) {
+					return { ok: true, status: "active", message: "Thank you for subscribing!" };
+				}
 				const email = normalizeEmail(body.email);
 				const name = String(body.name || "").trim().slice(0, 80);
-				if (!EMAIL_RE.test(email)) {
+				if (!EMAIL_RE.test(email) || email.length > 200) {
 					return { ok: false, message: "Please enter a valid email address." };
+				}
+				const cooldownUntil = await ctx.kv.get<number>(`${KV_COOLDOWN_PREFIX}${email}`);
+				if (typeof cooldownUntil === "number" && cooldownUntil > Date.now()) {
+					return { ok: true, status: "pending", message: "A confirmation email was recently sent. Please check your inbox." };
 				}
 				const settings = await loadSettings(ctx);
 				const now = new Date().toISOString();
@@ -338,6 +353,7 @@ const plugin: SandboxedPlugin = {
 				};
 				await ctx.kv.set(`${KV_SUB_PREFIX}${email}`, rec);
 				if (needConfirm) {
+					await ctx.kv.set(`${KV_COOLDOWN_PREFIX}${email}`, Date.now() + 5 * 60 * 1000);
 					const secret = await ensureHmacSecret(ctx);
 					const sig = await signToken(secret, "confirm", email);
 					const base = settings.siteOrigin || "https://your-site.com";

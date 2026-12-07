@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/course-lms-lite",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Zero-permission EmDash Sandbox Course LMS Lite: mini-course & lesson builder, Publit.io/YouTube/MP4 player with local progress checklist, 1-line embed, 8-locale UI & 4 MCP tools.",
   "license": "MIT",
   "type": "module",
