@@ -130,7 +130,7 @@ async function sendEmailit(
 			"Content-Type": "application/json",
 		},
 		body: JSON.stringify({
-			from,
+			from: from.replace(/[\r\n]+/g, " ").trim(),
 			to: [to],
 			subject: subject.replace(/[\r\n]+/g, " ").trim(),
 			html,
@@ -150,7 +150,7 @@ function buildEmbedCode(origin: string): string {
 
 function buildEmbedScript(origin: string): string {
 	const endpoint = `${origin}/_emdash/api/plugins/newsletter-emailit-byok/subscribe`;
-	return `(function(){var els=document.querySelectorAll('[data-emdash-newsletter]');els.forEach(function(el){if(el.dataset.ready)return;el.dataset.ready='1';el.innerHTML='<form style="display:flex;flex-wrap:wrap;gap:8px;max-width:460px;font-family:system-ui,sans-serif"><input type="email" name="email" required placeholder="you@example.com" style="flex:1;min-width:200px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px"/><button type="submit" style="padding:10px 18px;border:none;border-radius:8px;background:#0f172a;color:#fff;font-weight:600;cursor:pointer">Subscribe</button><div data-msg style="width:100%;font-size:13px;color:#334155"></div></form>';var f=el.querySelector('form'),m=el.querySelector('[data-msg]');f.addEventListener('submit',function(ev){ev.preventDefault();var em=f.email.value.trim();m.textContent='...';fetch(${JSON.stringify(endpoint)},{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em})}).then(function(r){return r.json()}).then(function(d){m.textContent=d.message||(d.ok?'Subscribed!':'Error');if(d.ok)f.reset();}).catch(function(){m.textContent='Network error';});});});})();`;
+	return `(function(){var els=document.querySelectorAll('[data-emdash-newsletter]');els.forEach(function(el){if(el.dataset.ready)return;el.dataset.ready='1';el.textContent='';var f=document.createElement('form');f.style.cssText='display:flex;flex-wrap:wrap;gap:8px;max-width:460px;font-family:system-ui,sans-serif';var inp=document.createElement('input');inp.type='email';inp.name='email';inp.required=true;inp.placeholder='you@example.com';inp.style.cssText='flex:1;min-width:200px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px';var btn=document.createElement('button');btn.type='submit';btn.style.cssText='padding:10px 18px;border:none;border-radius:8px;background:#0f172a;color:#fff;font-weight:600;cursor:pointer';btn.textContent='Subscribe';var m=document.createElement('div');m.style.cssText='width:100%;font-size:13px;color:#334155';f.appendChild(inp);f.appendChild(btn);f.appendChild(m);el.appendChild(f);f.addEventListener('submit',function(ev){ev.preventDefault();var em=inp.value.trim();m.textContent='...';fetch(${JSON.stringify(endpoint)},{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em})}).then(function(r){return r.json()}).then(function(d){m.textContent=d.message||(d.ok?'Subscribed!':'Error');if(d.ok)f.reset();}).catch(function(){m.textContent='Network error';});});});})();`;
 }
 
 function getQuery(input: unknown, reqUrl: string): Record<string, string> {
@@ -368,8 +368,8 @@ const plugin: SandboxedPlugin = {
 				if (!EMAIL_RE.test(email) || !(await verifyToken(secret, "confirm", email, sig))) {
 					return pluginResponse({
 						status: 400,
-						headers: { "content-type": "text/html; charset=utf-8" },
-						body: { kind: "text", value: "<h2>Invalid or expired confirmation link.</h2>" },
+						headers: { "content-type": "text/plain; charset=utf-8" },
+						body: { kind: "text", value: "Invalid or expired confirmation link." },
 					});
 				}
 				const existing = await ctx.kv.get<SubscriberRecord>(`${KV_SUB_PREFIX}${email}`);
@@ -383,8 +383,8 @@ const plugin: SandboxedPlugin = {
 				});
 				return pluginResponse({
 					status: 200,
-					headers: { "content-type": "text/html; charset=utf-8" },
-					body: { kind: "text", value: "<h2>Subscription confirmed! Thank you.</h2>" },
+					headers: { "content-type": "text/plain; charset=utf-8" },
+					body: { kind: "text", value: "Subscription confirmed! Thank you." },
 				});
 			},
 		}),
