@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/booking-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-permission EmDash Sandbox Booking Lite: 1-on-1 appointment scheduling, 375px mobile-safe 1-line embed with .ics download, 8-locale UI & 4 MCP tools.",
   "license": "MIT",
   "type": "module",

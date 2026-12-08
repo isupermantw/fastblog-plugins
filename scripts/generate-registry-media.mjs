@@ -106,6 +106,14 @@ export const PLUGIN_MEDIA_SPECS = {
 		accent: "#38bdf8",
 		bg2: "#1e3a8a",
 	},
+	"booking-lite": {
+		title: "Booking Lite",
+		tagline: "Zero-permission 1-on-1 appointment scheduling, 375px mobile embeds & instant .ics",
+		badge: "0 Permissions · 8 Locales · 4 MCP Tools",
+		emoji: "📅",
+		accent: "#14b8a6",
+		bg2: "#134e4a",
+	},
 };
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
