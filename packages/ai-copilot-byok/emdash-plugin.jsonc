@@ -62,5 +62,50 @@
 				"default": ""
 			}
 		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/screen-1-copilot-chat.png",
+					"lang": "zh-TW"
+				},
+				{
+					"file": "./images/screen-2-mcp-wizard.png",
+					"lang": "zh-TW"
+				},
+				{
+					"file": "./images/screen-3-tool-directory.png",
+					"lang": "zh-TW"
+				},
+				{
+					"file": "./images/screen-4-settings.png",
+					"lang": "zh-TW"
+				}
+			]
+		}
 	}
 }

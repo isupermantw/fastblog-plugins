@@ -1,6 +1,6 @@
 {
   "name": "@fastblog/ai-copilot-byok",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MIT open-source AI Copilot (OpenAI BYOK) & MCP Remote Connect Wizard for EmDash CMS: 8-locale UI, 1-click ops playbooks, Claude Mobile / ChatGPT / Cursor MCP setup & 4 MCP tools.",
   "license": "MIT",
   "type": "module",
