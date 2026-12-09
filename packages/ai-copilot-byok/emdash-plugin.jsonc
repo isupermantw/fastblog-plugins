@@ -1,0 +1,66 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "ai-copilot-byok",
+	"name": "AI Copilot & MCP Connect Wizard (OpenAI BYOK)",
+	"description": "OpenAI BYOK AI Copilot for EmDash: site-aware chat, 1-click playbooks, Claude Mobile/Cursor MCP wizard, 8-locale UI & 4 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"ai",
+		"copilot",
+		"mcp",
+		"openai",
+		"byok"
+	],
+	"capabilities": [
+		"content:read",
+		"content:write",
+		"network:request"
+	],
+	"allowedHosts": [
+		"api.openai.com"
+	],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/copilot",
+				"label": "AI Copilot",
+				"icon": "sparkles"
+			}
+		],
+		"settingsSchema": {
+			"openaiApiKey": {
+				"type": "secret",
+				"label": "OpenAI API Key (BYOK)",
+				"description": "Encrypted by EmDash host and sent exclusively to api.openai.com."
+			},
+			"model": {
+				"type": "select",
+				"label": "OpenAI Model",
+				"description": "Model used for AI Copilot chat and site content auditing.",
+				"default": "gpt-6-luna",
+				"options": [
+					{ "value": "gpt-6-luna", "label": "GPT-6 Luna (Recommended)" },
+					{ "value": "gpt-4.1-mini", "label": "GPT-4.1 mini" },
+					{ "value": "gpt-4o-mini", "label": "GPT-4o mini" },
+					{ "value": "gpt-4.1", "label": "GPT-4.1" }
+				]
+			},
+			"siteOrigin": {
+				"type": "string",
+				"label": "Public Site Origin (for MCP Wizard)",
+				"description": "Example: https://your-site.example.com (used to generate copyable MCP endpoints).",
+				"default": ""
+			}
+		}
+	}
+}
