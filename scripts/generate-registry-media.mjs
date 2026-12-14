@@ -114,6 +114,14 @@ export const PLUGIN_MEDIA_SPECS = {
 		accent: "#14b8a6",
 		bg2: "#134e4a",
 	},
+	"visual-hub-lite": {
+		title: "Visual Hub Lite",
+		tagline: "Interactive showcase for NotebookLM infographics, comics & 16:9 slide decks",
+		badge: "0 Permissions · 8 Locales · 4 MCP Tools",
+		emoji: "🖼️",
+		accent: "#38bdf8",
+		bg2: "#0c4a6e",
+	},
 };
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));

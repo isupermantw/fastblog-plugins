@@ -255,6 +255,45 @@ const PLUGIN_DEMO_SEEDS = {
 			},
 		},
 	},
+	"visual-hub-lite": {
+		label: "Visual Hub Lite",
+		settings: { siteOrigin: "http://127.0.0.1:4399" },
+		kv: {
+			"ui:locale": "en",
+			"visual:notebooklm-seo-deck": {
+				slug: "notebooklm-seo-deck",
+				title: "NotebookLM Slide Deck: 2026 Visual SEO Workflow",
+				section: "slide",
+				summary: "Interactive 16:9 slide deck demonstrating how visual summaries turn into structured search traffic.",
+				downloadUrl: "https://fastblog.cc/plugins",
+				pages: [
+					{
+						imageUrl: "https://isuperman.tw/_emdash/api/media/file/ai-gen-202612-8cdddf0f284c41e3.jpg",
+						caption: "Slide 1: Why Visual Knowledge Hubs Win Google Search & Discover",
+					},
+					{
+						imageUrl: "https://isuperman.tw/_emdash/api/media/file/ai-gen-202612-e6b51be30789427c.jpg",
+						caption: "Slide 2: Turning Slide Decks into Structured Text + Lead Magnets",
+					},
+				],
+				updatedAt: "2026-12-14T12:00:00.000Z",
+			},
+			"visual:ai-meeting-comic": {
+				slug: "ai-meeting-comic",
+				title: "Knowledge Comic: AI Meeting Assistant Playbook",
+				section: "comic",
+				summary: "Read in vertical strip or single-page comic mode with click-to-zoom HD panels.",
+				downloadUrl: "https://fastblog.cc/plugins",
+				pages: [
+					{
+						imageUrl: "https://isuperman.tw/_emdash/api/media/file/ai-gen-202612-e6b51be30789427c.jpg",
+						caption: "Panel 1: Capturing every action item without manual notes",
+					},
+				],
+				updatedAt: "2026-12-14T11:30:00.000Z",
+			},
+		},
+	},
 };
 
 const instances = new Map();
@@ -532,6 +571,9 @@ function renderFrontendPreview(slug) {
 	}
 	if (slug === "page-builder-lite") {
 		return `<!doctype html><html><head><meta charset="utf-8"><title>Page Builder Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f1f5f9;margin:0;padding:36px 24px;color:#0f172a}.wrap{max-width:1040px;margin:0 auto}</style></head><body><div class="wrap"><div data-emdash-page="pro-launch-sales"></div></div><script src="/_emdash/api/plugins/page-builder-lite/embed-js" defer></script></body></html>`;
+	}
+	if (slug === "visual-hub-lite") {
+		return `<!doctype html><html><head><meta charset="utf-8"><title>Visual Hub Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#020617;margin:0;padding:28px 20px;color:#f8fafc}.wrap{max-width:960px;margin:0 auto}</style></head><body><div class="wrap"><div data-emdash-visual="notebooklm-seo-deck"></div></div><script src="/_emdash/api/plugins/visual-hub-lite/embed-js" defer></script></body></html>`;
 	}
 	return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(slug)} — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:48px 24px;color:#0f172a}.card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;text-align:center}</style></head><body><div class="card"><h2>Live Frontend Embed — ${esc(slug)}</h2><div data-emdash-store="default" data-emdash-newsletter="default" data-emdash-webinar="launch-in-15m" data-emdash-course="emdash-quickstart"></div></div><script src="/_emdash/api/plugins/${esc(slug)}/embed-js" defer></script></body></html>`;
 }
