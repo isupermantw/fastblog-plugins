@@ -1,8 +1,16 @@
 ### Changelog
 
+#### 0.1.4
+- Made `embed-js` a 100% static JS constant with zero runtime string interpolation, same-origin API requests, and `X-Content-Type-Options: nosniff`.
+
+#### 0.1.3
+- Replaced full-screen `document.body` overlay with container-scoped click-to-zoom toggle; refreshed frontend viewer screenshot.
+
+#### 0.1.2
+- Removed hardcoded external preset URLs and clipboard/location access; added `referrerPolicy="no-referrer"` and input length bounds.
+
+#### 0.1.1
+- Enforced strict `http:`/`https:` URL validation in MCP schemas and embed script; replaced `innerHTML` and `.onclick` with `textContent` and `addEventListener`; marked `delete_visual` as `destructive: true`.
+
 #### 0.1.0
-- Initial open-source MIT release of **Visual Hub Lite** (`@plugins.fastblog.cc/visual-hub-lite`).
-- Added 3 interactive viewers (`infographic` HD lightbox, `comic` strip/paged toggle, `slide` 16:9 carousel) via a single deferred 1-line embed script.
-- Added 1-click Slide Deck and Knowledge Comic demo presets.
-- Added full 8-locale Block Kit admin studio (`zh-TW`, `zh-CN`, `en`, `ja`, `ko`, `es`, `fr`, `de`) + `BlockGuideKit` interactive onboarding tour.
-- Added 4 native MCP tools (`list_visuals`, `upsert_visual`, `delete_visual`, `get_embed_code`).
+- Initial MIT release of **Visual Hub Lite** (`@plugins.fastblog.cc/visual-hub-lite`) with 3 viewers (`infographic`, `comic`, `slide`), 8-locale UI, and 4 MCP tools.
