@@ -28,8 +28,10 @@ Every plugin features:
 - [`packages/course-lms-lite`](./packages/course-lms-lite) (`v0.1.0`): **Course LMS Lite (`course-lms-lite`)** — Zero-permission (`capabilities: []`) mini-course builder & interactive player with Publit.io ([sign up](https://publit.io?ref=eric-tung32)) / YouTube / MP4 lessons, browser-local progress checklist, 1-line embed, 8-locale UI, and 4 MCP tools.
 - [`packages/customer-tier-lite`](./packages/customer-tier-lite) (`v0.1.0`): **Customer Tier & VIP Ledger Lite (`customer-tier-lite`)** — Zero-permission (`capabilities: []`) customer spend & RFM ledger auto-classifying VIP / Gold / Silver / Bronze tiers, formula-safe CSV export, 8-locale UI, and 4 MCP tools.
 
-### Wave 4 (Landing Page Builder — 12 / 12 Plugins)
+### Wave 4 (Landing Page, Visual Hub & Affiliate — 14 / 14 Plugins)
 - [`packages/page-builder-lite`](./packages/page-builder-lite) (`v0.1.0`): **Page Builder Lite (`page-builder-lite`)** — Zero-permission (`capabilities: []`) high-conversion landing page composer with 1-click sales & lead presets, 4 curated gradient themes (`ocean`/`emerald`/`obsidian`/`ivory`), 375px mobile-safe 1-line responsive embeds, 8-locale UI, and 4 MCP tools.
+- [`packages/visual-hub-lite`](./packages/visual-hub-lite) (`v0.1.0`): **Visual Hub Lite (`visual-hub-lite`)** — Zero-permission (`capabilities: []`) interactive showcase for Google NotebookLM infographics (HD lightbox), knowledge comics (strip/paged reader), and 16:9 slide decks (carousel) with 1-line XSS-safe embeds, 8-locale UI, and 4 MCP tools.
+- [`packages/affiliate-lite`](./packages/affiliate-lite) (`v0.1.0`): **Affiliate & Referral Tracker Lite (`affiliate-lite`)** — Zero-permission (`capabilities: []`) first-party `?ref=` referral click tracker, partner link generator, 1-line affiliate invite banner embed, Taiwan 9A / 2.11% NHI / B2B 3-part invoice / non-resident payout tax calculator, 8-locale UI, and 4 MCP tools.
 
 ## Publisher Identity & Domain Handle
 

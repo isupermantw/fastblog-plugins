@@ -294,6 +294,42 @@ const PLUGIN_DEMO_SEEDS = {
 			},
 		},
 	},
+	"affiliate-lite": {
+		label: "Affiliate & Referral Tracker Lite",
+		settings: {
+			siteOrigin: "http://127.0.0.1:4399",
+			defaultCommissionPct: 20,
+			cookieDays: 30,
+		},
+		kv: {
+			"ui:locale": "en",
+			"partner:eric-kol": {
+				code: "eric-kol",
+				name: "Eric KOL Partner",
+				commissionRatePct: 20,
+				targetPath: "/shop",
+				clicks: 148,
+				updatedAt: "2026-12-17T08:00:00.000Z",
+			},
+			"partner:vip-ambassador": {
+				code: "vip-ambassador",
+				name: "VIP Buyer Ambassador",
+				commissionRatePct: 25,
+				targetPath: "/courses",
+				clicks: 86,
+				updatedAt: "2026-12-17T07:30:00.000Z",
+			},
+			"last_tax_calc": {
+				profileType: "tw_individual",
+				grossTwd: 25000,
+				incomeTaxTwd: 2500,
+				nhiPremiumTwd: 528,
+				netPayoutTwd: 21972,
+				requiresAnnualSlip: true,
+				note: "9A Individual (10% Tax + 2.11% NHI)",
+			},
+		},
+	},
 };
 
 const instances = new Map();
@@ -574,6 +610,9 @@ function renderFrontendPreview(slug) {
 	}
 	if (slug === "visual-hub-lite") {
 		return `<!doctype html><html><head><meta charset="utf-8"><title>Visual Hub Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#020617;margin:0;padding:28px 20px;color:#f8fafc}.wrap{max-width:960px;margin:0 auto}</style></head><body><div class="wrap"><div data-emdash-visual="notebooklm-seo-deck"></div></div><script src="/_emdash/api/plugins/visual-hub-lite/embed-js" defer></script></body></html>`;
+	}
+	if (slug === "affiliate-lite") {
+		return `<!doctype html><html><head><meta charset="utf-8"><title>Affiliate &amp; Referral Tracker Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:48px 24px;color:#0f172a}.wrap{max-width:880px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:32px;box-shadow:0 12px 32px rgba(15,23,42,.06)}h1{margin:0 0 8px;font-size:24px}p.sub{margin:0 0 22px;color:#475569;font-size:14px;line-height:1.6}</style></head><body><div class="wrap"><h1>Partner Program &amp; First-Party Referral Tracking</h1><p class="sub">Embedded via 1-line deferred script with zero external permissions. Visiting any page with <code>?ref=eric-kol</code> sets a 30-day first-party cookie and increments partner clicks inside isolated Plugin KV.</p><div data-emdash-affiliate-banner data-rate="20" data-days="30"></div></div><script src="/_emdash/api/plugins/affiliate-lite/embed-js" defer></script></body></html>`;
 	}
 	return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(slug)} — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:48px 24px;color:#0f172a}.card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;text-align:center}</style></head><body><div class="card"><h2>Live Frontend Embed — ${esc(slug)}</h2><div data-emdash-store="default" data-emdash-newsletter="default" data-emdash-webinar="launch-in-15m" data-emdash-course="emdash-quickstart"></div></div><script src="/_emdash/api/plugins/${esc(slug)}/embed-js" defer></script></body></html>`;
 }

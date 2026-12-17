@@ -1,0 +1,100 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "affiliate-lite",
+	"name": "Affiliate Link & Tax Lite",
+	"description": "Zero-permission first-party ?ref= affiliate tracker, 1-line invite banner, Taiwan 9A/NHI/B2B tax calculator, 8-locale UI & 4 MCP.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"affiliate",
+		"referral",
+		"tracking",
+		"taiwan-tax",
+		"mcp"
+	],
+	"capabilities": [],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/affiliate-lite",
+				"label": "Affiliate Lite",
+				"icon": "users"
+			}
+		],
+		"settingsSchema": {
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to build partner referral links and 1-line tracking script snippets.",
+				"placeholder": "https://example.com"
+			},
+			"defaultCommissionPct": {
+				"type": "number",
+				"label": "Default Commission Rate (%)",
+				"description": "Default single-tier referral percentage displayed in partner cards and calculators.",
+				"default": 20
+			},
+			"cookieDays": {
+				"type": "number",
+				"label": "First-Party Cookie Days",
+				"description": "Number of days the browser remembers a visitor's ?ref= partner code.",
+				"default": 30
+			}
+		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/screen-1-overview.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-2-workspace.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-3-guided-tour.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-4-frontend.png",
+					"lang": "en"
+				}
+			]
+		}
+	}
+}
