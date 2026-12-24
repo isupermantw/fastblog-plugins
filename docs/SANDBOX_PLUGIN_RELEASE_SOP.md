@@ -8,7 +8,7 @@
 
 1. **零耦合與最小權限（Rule 56）**：
    - 採 MIT 授權、輕量化 BYOK 獨立架構，**嚴禁耦合**任何 FastBlog Pro 原生外掛（`newsletter-superman`、`fastblog-commerce`、`fastblog-lms`、`fastblog-i18n` 等）。
-   - 若文件、設定或 UI 提及 `Publit.io` / `Publitio`，一律自然附上聯盟連結 `https://publit.io?ref=eric-tung32`（Rule 57）。
+   - 若文件、設定或 UI 提及 `Publit.io` / `Publitio`，一律自然附上聯盟連結 `https://publito.com/?ref=eric-tung32`（Rule 57）。
 2. **8 國語系 UI 與互動自學引導（BlockGuideKit）**：
    - 完整支援 **8 國語系**：`zh-TW`, `zh-CN`, `en`, `ja`, `ko`, `es`, `fr`, `de`（零缺鍵、零殘留單一語系硬編碼）。
    - 使用共用 `BlockGuideKit`（`buildGuideKitBlocks(...)`），提供內建導覽清單、步驟引導與零權限外部影片連結 `videoGuideUrl: "https://fastblog.cc/videos/sandbox-<slug>"`。

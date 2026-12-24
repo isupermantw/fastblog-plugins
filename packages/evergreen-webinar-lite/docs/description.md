@@ -4,7 +4,7 @@
 
 ### Key Features
 - **Registration Gate → Automated Watch Room**: Visitors register with name and email to unlock your pre-recorded presentation immediately.
-- **Publit.io, YouTube & MP4 Support**: Host videos on [Publit.io](https://publit.io?ref=eric-tung32), YouTube, or direct MP4 URLs.
+- **Publit.io, YouTube & MP4 Support**: Host videos on [Publit.io](https://publito.com/?ref=eric-tung32), YouTube, or direct MP4 URLs.
 - **Timed CTA Offer Reveal**: Configure the exact minute when your special offer CTA button appears below the player.
 - **8-Locale Studio & 4 Native MCP Tools**: `list_webinars`, `upsert_webinar`, `list_registrants`, `get_embed_code`.
 

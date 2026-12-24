@@ -2,7 +2,7 @@ import type { SupportedUiLocale } from "../../../shared/block-guide-kit.js";
 
 const EN = {
 	"app.title": "🎓 Course LMS Lite",
-	"app.subtitle": "Zero-permission MIT EmDash Sandbox LMS: build mini-courses with Publit.io (https://publit.io?ref=eric-tung32) / YouTube / MP4 lessons, interactive progress bar, 1-line embed, 8-locale UI & 4 MCP tools.",
+	"app.subtitle": "Zero-permission MIT EmDash Sandbox LMS: build mini-courses with Publit.io (https://publito.com/?ref=eric-tung32) / YouTube / MP4 lessons, interactive progress bar, 1-line embed, 8-locale UI & 4 MCP tools.",
 	"stats.courses": "Courses",
 	"stats.lessons": "Total Lessons",
 	"embed.header": "1-Line Interactive Course Player Embed",
@@ -25,7 +25,7 @@ const EN = {
 	"toast.deleted": "Deleted course \"{slug}\".",
 	"toast.invalid": "Course title and at least 1 valid lesson line (Title | https://...) are required.",
 	"step1.title": "1. Upload Course Videos to Publit.io or YouTube",
-	"step1.desc": "Host lessons on Publit.io (https://publit.io?ref=eric-tung32), YouTube, or any MP4 URL.",
+	"step1.desc": "Host lessons on Publit.io (https://publito.com/?ref=eric-tung32), YouTube, or any MP4 URL.",
 	"step2.title": "2. Define Lessons (Title | Video URL)",
 	"step2.desc": "Enter one lesson per line. Course LMS Lite stores the curriculum privately in plugin KV with zero permissions.",
 	"step3.title": "3. Embed the Interactive Player",
@@ -43,7 +43,7 @@ export const COURSE_LITE_MESSAGES: Record<SupportedUiLocale, Record<CourseLiteMs
 	"zh-TW": {
 		...EN,
 		"app.title": "🎓 課程超人 Lite (Course LMS Lite)",
-		"app.subtitle": "零權限 MIT 開源 EmDash Sandbox 迷你課程系統：串接 Publit.io (https://publit.io?ref=eric-tung32) / YouTube / MP4 單元影片、互動進度條、1 行嵌入、8 國語系與 4 支 MCP 工具。",
+		"app.subtitle": "零權限 MIT 開源 EmDash Sandbox 迷你課程系統：串接 Publit.io (https://publito.com/?ref=eric-tung32) / YouTube / MP4 單元影片、互動進度條、1 行嵌入、8 國語系與 4 支 MCP 工具。",
 		"stats.courses": "課程總數",
 		"stats.lessons": "總單元數",
 		"embed.header": "1 行互動課程教室嵌入碼",

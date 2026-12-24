@@ -13,7 +13,7 @@ Every time a new EmDash plugin is developed in the future, it MUST be delivered 
 
 ## Mandatory Publit.io Affiliate Link Covenant (Rule 57)
 
-Whenever any plugin UI, settings description, README, or article mentions `Publit.io` / `Publitio`, naturally include the referral link `https://publit.io?ref=eric-tung32` (with `rel="noopener noreferrer"` where HTML/JSX applies).
+Whenever any plugin UI, settings description, README, or article mentions `Publit.io` / `Publitio`, naturally include the referral link `https://publito.com/?ref=eric-tung32` (with `rel="noopener noreferrer"` where HTML/JSX applies).
 
 ## Mandatory Flagship Auto-Sync Covenant (`https://fastblog.cc` — Rule 55)
 
