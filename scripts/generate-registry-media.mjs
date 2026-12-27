@@ -122,6 +122,14 @@ export const PLUGIN_MEDIA_SPECS = {
 		accent: "#38bdf8",
 		bg2: "#0c4a6e",
 	},
+	"skills-hub-lite": {
+		title: "Skills Hub & Emailit Gate Lite",
+		tagline: "6-line frosted blur gate, Emailit Verify spam shield & 72h HMAC unlock links",
+		badge: "Emailit BYOK · 8 Locales · 5 MCP Tools",
+		emoji: "🧰",
+		accent: "#10b981",
+		bg2: "#064e3b",
+	},
 };
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));

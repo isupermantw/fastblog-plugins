@@ -1,0 +1,371 @@
+import type { SupportedUiLocale } from "../../../shared/block-guide-kit.js";
+
+export type SkillsHubLiteMsgKey =
+	| "title"
+	| "subtitle"
+	| "kpi.skills"
+	| "kpi.unlocks"
+	| "kpi.leads"
+	| "kpi.blocked"
+	| "embed.heading"
+	| "embed.hint"
+	| "preset.threads"
+	| "preset.seo"
+	| "form.heading"
+	| "form.title"
+	| "form.slug"
+	| "form.category"
+	| "form.platform"
+	| "form.videoUrl"
+	| "form.content"
+	| "form.submit"
+	| "skills.heading"
+	| "skills.colSlug"
+	| "skills.colTitle"
+	| "skills.colPlatform"
+	| "skills.colHash"
+	| "skills.colUnlocks"
+	| "skills.empty"
+	| "leads.heading"
+	| "leads.colEmail"
+	| "leads.colSkill"
+	| "leads.colStatus"
+	| "leads.colReason"
+	| "leads.empty"
+	| "delete.btn"
+	| "guide.step1"
+	| "guide.step2"
+	| "guide.step3"
+	| "faq1.q"
+	| "faq1.a"
+	| "faq2.q"
+	| "faq2.a"
+	| "toast.preset"
+	| "toast.saved"
+	| "toast.deleted"
+	| "toast.invalid";
+
+const EN: Record<SkillsHubLiteMsgKey, string> = {
+	title: "🧰 Skills Hub & Emailit Gate Lite",
+	subtitle: "MIT open AI skills showcase: 6-line blur gate, Emailit Verify shield, 72h HMAC links, 8 locales & 5 MCP.",
+	"kpi.skills": "Published Skills",
+	"kpi.unlocks": "Unique Unlocks",
+	"kpi.leads": "Verified Leads",
+	"kpi.blocked": "Verify Blocked",
+	"embed.heading": "1-Line Frontend Showcase & Blur Gate Embed",
+	"embed.hint": "Paste on any page. Supports MP4 or Publit.io (https://publito.com/?ref=eric-tung32) videos with 6-line blur gate.",
+	"preset.threads": "✨ Load Threads AI Skill Preset",
+	"preset.seo": "🔎 Load GEO SEO Audit Preset",
+	"form.heading": "Create or Update AI Skill",
+	"form.title": "Skill Title",
+	"form.slug": "URL Slug (e.g. threads-hook-skill)",
+	"form.category": "Category (e.g. Threads / SEO)",
+	"form.platform": "Platform (muse | claude | chatgpt | gemini)",
+	"form.videoUrl": "Demo Video URL (MP4 / Publit.io optional)",
+	"form.content": "SKILL.md Content (first 6 lines visible, line 7+ blurred)",
+	"form.submit": "Save Skill & Compute SHA-256",
+	"skills.heading": "Skills Catalog & SHA-256 Snapshots",
+	"skills.colSlug": "Slug",
+	"skills.colTitle": "Title",
+	"skills.colPlatform": "Platform",
+	"skills.colHash": "SHA-256 (12)",
+	"skills.colUnlocks": "Unlocks",
+	"skills.empty": "No skills saved yet. Load a preset or create your first skill above.",
+	"leads.heading": "Emailit Verify & Unlock Log",
+	"leads.colEmail": "Email",
+	"leads.colSkill": "Skill",
+	"leads.colStatus": "Status",
+	"leads.colReason": "Verify Result",
+	"leads.empty": "No unlock requests recorded yet.",
+	"delete.btn": "Delete",
+	"guide.step1": "Optional: set Emailit API Key, From Email & Site Origin in Settings.",
+	"guide.step2": "Paste SKILL.md to compute line count & SHA-256 hash automatically.",
+	"guide.step3": "Embed the 1-line snippet on any page to collect verified leads.",
+	"faq1.q": "What happens without an Emailit API key?",
+	"faq1.a": "Built-in disposable domain filtering works locally; add an Emailit BYOK key for live checks and 72h emails.",
+	"faq2.q": "When should I upgrade to FastBlog Pro Skills Hub?",
+	"faq2.a": "Upgrade at https://fastblog.cc/posts/guide-fastblog-skills-hub for unified 1-click member downloads, D1 funnels & 11 MCP.",
+	"toast.preset": "Loaded sample skill: {title} ({slug}).",
+	"toast.saved": "Saved skill {title} ({lines} lines, SHA-256: {hash}).",
+	"toast.deleted": "Deleted skill {slug}.",
+	"toast.invalid": "Please provide a valid title, slug (2+ chars), and SKILL.md content.",
+};
+
+const ZH_TW: Record<SkillsHubLiteMsgKey, string> = {
+	title: "🧰 Skills Hub 超人輕量開源版",
+	subtitle: "MIT 開源 AI 技能專區：6 行毛玻璃鎖、Emailit Verify 防假信、72h 解鎖與 5 MCP。",
+	"kpi.skills": "已發布技能",
+	"kpi.unlocks": "不重複解鎖",
+	"kpi.leads": "已驗證名單",
+	"kpi.blocked": "Verify 已攔截",
+	"embed.heading": "一行前台專區與毛玻璃鎖嵌入碼",
+	"embed.hint": "貼入頁面即顯示技能目錄與第 7 行毛玻璃鎖；支援 MP4 或 Publit.io（https://publito.com/?ref=eric-tung32）。",
+	"preset.threads": "✨ 載入 Threads 爆文技能範例",
+	"preset.seo": "🔎 載入 GEO SEO 體檢範例",
+	"form.heading": "新增或編輯 AI Skill",
+	"form.title": "技能標題",
+	"form.slug": "網址代碼 Slug（例如 threads-hook-skill）",
+	"form.category": "商業分類（如 Threads 經營／SEO）",
+	"form.platform": "適用平台（muse | claude | chatgpt | gemini）",
+	"form.videoUrl": "實拍示範影片 URL（MP4 / Publit.io，選填）",
+	"form.content": "SKILL.md 原文（前台公開前 6 行，第 7 行起毛玻璃鎖定）",
+	"form.submit": "儲存技能並計算 SHA-256",
+	"skills.heading": "技能目錄與 SHA-256 靜態快照",
+	"skills.colSlug": "代碼",
+	"skills.colTitle": "標題",
+	"skills.colPlatform": "平台",
+	"skills.colHash": "SHA-256 前 12 碼",
+	"skills.colUnlocks": "不重複解鎖",
+	"skills.empty": "尚未建立技能，請先載入範例或於上方新增。",
+	"leads.heading": "Emailit Verify 攔截與驗證紀錄",
+	"leads.colEmail": "信箱",
+	"leads.colSkill": "技能",
+	"leads.colStatus": "狀態",
+	"leads.colReason": "Verify 結果",
+	"leads.empty": "目前尚無領取或攔截紀錄。",
+	"delete.btn": "刪除",
+	"guide.step1": "於設定頁填入 Emailit BYOK 金鑰、寄件信箱與站點網址（預覽可先免填）。",
+	"guide.step2": "貼上 SKILL.md 即自動計算行數與 SHA-256 靜態文字快照雜湊值。",
+	"guide.step3": "複製一行嵌入碼貼上文章或頁面，即啟用防假信 72h 解鎖與計數。",
+	"faq1.q": "未填 Emailit 金鑰時還能測試嗎？",
+	"faq1.a": "可以！內建一次性信箱黑名單可正常防護，填入 Emailit 金鑰即啟用即時風險核驗與 72h 寄信。",
+	"faq2.q": "何時升級 FastBlog Pro 版？",
+	"faq2.a": "需要統一會員一鍵暢領、六階漏斗與 11 支 MCP 時可參考 https://fastblog.cc/posts/guide-fastblog-skills-hub。",
+	"toast.preset": "已載入範例技能：{title}（{slug}）。",
+	"toast.saved": "已儲存技能 {title}（共 {lines} 行，SHA-256：{hash}）。",
+	"toast.deleted": "已刪除技能 {slug}。",
+	"toast.invalid": "請填寫有效的標題、Slug（至少 2 字元）與 SKILL.md 內容。",
+};
+
+const ZH_CN: Record<SkillsHubLiteMsgKey, string> = {
+	...ZH_TW,
+	title: "🧰 Skills Hub 超人轻量开源版",
+	subtitle: "MIT 开源 AI 技能专区：6 行毛玻璃锁、Emailit Verify 防假信、72h 解锁与 5 MCP。",
+	"kpi.skills": "已发布技能",
+	"kpi.unlocks": "不重复解锁",
+	"kpi.leads": "已验证名单",
+	"kpi.blocked": "Verify 已拦截",
+	"embed.heading": "一行前台专区与毛玻璃锁嵌入码",
+	"embed.hint": "贴入页面即显示技能目录与第 7 行毛玻璃锁；支持 MP4 或 Publit.io（https://publito.com/?ref=eric-tung32）。",
+	"preset.threads": "✨ 加载 Threads 爆文技能示例",
+	"preset.seo": "🔎 加载 GEO SEO 体检示例",
+	"form.heading": "新增或编辑 AI Skill",
+	"form.title": "技能标题",
+	"form.slug": "网址代号 Slug（如 threads-hook-skill）",
+	"form.category": "分类（如 Threads 运营 / SEO）",
+	"form.platform": "适用平台（muse | claude | chatgpt | gemini）",
+	"form.videoUrl": "实拍视频 URL（MP4 / Publit.io，选填）",
+	"form.content": "SKILL.md 原文（公开前 6 行，第 7 行起毛玻璃锁定）",
+	"form.submit": "保存技能并计算 SHA-256",
+	"skills.heading": "技能目录与 SHA-256 快照",
+	"skills.colSlug": "代号",
+	"skills.colTitle": "标题",
+	"skills.colPlatform": "平台",
+	"skills.colHash": "SHA-256 前 12 位",
+	"skills.colUnlocks": "不重复解锁",
+	"skills.empty": "暂未创建技能，请先加载示例或在上方添加。",
+	"leads.heading": "Emailit Verify 拦截与验证日志",
+	"leads.colEmail": "邮箱",
+	"leads.colSkill": "技能",
+	"leads.colStatus": "状态",
+	"leads.colReason": "Verify 结果",
+	"leads.empty": "暂无领取或拦截记录。",
+	"delete.btn": "删除",
+	"guide.step1": "在设置中填入 Emailit BYOK 密钥、发件邮箱与站点网址。",
+	"guide.step2": "粘贴 SKILL.md 自动计算总行数与 SHA-256 静态快照校验码。",
+	"guide.step3": "复制一行嵌入码贴入页面即可启用防假信验证与 72h 解锁。",
+	"faq1.q": "未填 Emailit 密钥时能否预览测试？",
+	"faq1.a": "可以！内置一次性邮箱黑名单会保护表单，填入 Emailit 密钥即可开启实时验证与邮件交付。",
+	"faq2.q": "何时升级到 FastBlog Pro 版？",
+	"faq2.a": "需要统一会员一键下载、六阶漏斗与 11 支 MCP 时可升级 https://fastblog.cc/posts/guide-fastblog-skills-hub。",
+	"toast.preset": "已加载示例技能：{title}（{slug}）。",
+	"toast.saved": "已保存技能 {title}（共 {lines} 行，SHA-256：{hash}）。",
+	"toast.deleted": "已删除技能 {slug}。",
+	"toast.invalid": "请填写有效的标题、Slug（至少 2 字符）与 SKILL.md 内容。",
+};
+
+const JA: Record<SkillsHubLiteMsgKey, string> = {
+	...EN,
+	title: "🧰 Skills Hub & Emailit Gate Lite",
+	subtitle: "MIT AI スキル配布：6行ぼかし、Emailit Verify遮断、72h解除、8言語＆5 MCP。",
+	"kpi.skills": "公開スキル数",
+	"kpi.unlocks": "ユニーク解除数",
+	"kpi.leads": "認証済みリード",
+	"kpi.blocked": "Verify 遮断数",
+	"embed.heading": "1行フロント埋め込み＆ぼかしゲートコード",
+	"embed.hint": "ページに貼るだけで6行ぼかし表示。動画は MP4 や Publit.io（https://publito.com/?ref=eric-tung32）対応。",
+	"preset.threads": "✨ Threads スキル例を読込",
+	"preset.seo": "🔎 GEO SEO 診断例を読込",
+	"form.heading": "AI スキルを新規作成／編集",
+	"form.title": "スキルタイトル",
+	"form.slug": "スラッグ（例: threads-hook-skill）",
+	"form.category": "カテゴリ（例: Threads / SEO）",
+	"form.platform": "対象プラットフォーム（muse | claude | chatgpt | gemini）",
+	"form.videoUrl": "実演動画 URL（任意・MP4 / Publit.io）",
+	"form.content": "SKILL.md 本文（先頭6行を公開、7行目以降をぼかし）",
+	"form.submit": "保存して SHA-256 を算出",
+	"skills.heading": "スキル一覧と SHA-256 スナップショット",
+	"skills.colSlug": "スラッグ",
+	"skills.colTitle": "タイトル",
+	"skills.colPlatform": "プラットフォーム",
+	"skills.colHash": "SHA-256 (12)",
+	"skills.colUnlocks": "解除数",
+	"skills.empty": "スキルがまだありません。上の例を読み込むか新規作成してください。",
+	"leads.heading": "Emailit Verify 遮断・認証ログ",
+	"leads.colEmail": "メール",
+	"leads.colSkill": "スキル",
+	"leads.colStatus": "状態",
+	"leads.colReason": "Verify 結果",
+	"leads.empty": "まだリクエスト記録がありません。",
+	"delete.btn": "削除",
+	"guide.step1": "設定で Emailit API キー、送信元メール、サイト URL を設定します。",
+	"guide.step2": "SKILL.md を貼り付けると行数と SHA-256 ハッシュが自動計算されます。",
+	"guide.step3": "1行のスクリプトを任意のページに貼り付けてリード獲得を開始します。",
+	"faq1.q": "Emailit API キーなしでもテストできますか？",
+	"faq1.a": "はい。内蔵の使い捨てドメイン遮断が動作し、キー追加でリアルタイム検証と72時間メール送信が使えます。",
+	"faq2.q": "FastBlog Pro 版へアップグレードする利点は？",
+	"faq2.a": "統合会員ワンクリック全取得や11個のMCP連携は https://fastblog.cc/posts/guide-fastblog-skills-hub をご覧ください。",
+	"toast.preset": "サンプルを読み込みました：{title}（{slug}）。",
+	"toast.saved": "スキル {title} を保存しました（{lines}行 / SHA-256: {hash}）。",
+	"toast.deleted": "スキル {slug} を削除しました。",
+	"toast.invalid": "タイトル、2文字以上のスラッグ、SKILL.md 本文を入力してください。",
+};
+
+const KO: Record<SkillsHubLiteMsgKey, string> = {
+	...EN,
+	title: "🧰 Skills Hub & Emailit Gate Lite",
+	subtitle: "MIT AI 스킬 허브: 6줄 블러, Emailit Verify 방어, 72h 링크, 8언어 & 5 MCP.",
+	"kpi.skills": "게시된 스킬",
+	"kpi.unlocks": "고유 해제 수",
+	"kpi.leads": "인증된 리드",
+	"kpi.blocked": "Verify 차단 수",
+	"embed.heading": "1줄 프론트엔드 임베드 및 블러 게이트 코드",
+	"embed.hint": "페이지에 붙여넣으면 6줄 블러가 표시됩니다. 영상은 MP4 또는 Publit.io(https://publito.com/?ref=eric-tung32) 지원.",
+	"preset.threads": "✨ Threads 스킬 예시 불러오기",
+	"preset.seo": "🔎 GEO SEO 진단 예시 불러오기",
+	"form.heading": "AI 스킬 생성 또는 수정",
+	"form.title": "스킬 제목",
+	"form.slug": "슬러그 (예: threads-hook-skill)",
+	"form.category": "카테고리 (예: Threads / SEO)",
+	"form.platform": "플랫폼 (muse | claude | chatgpt | gemini)",
+	"form.videoUrl": "데모 영상 URL (선택 · MP4 / Publit.io)",
+	"form.content": "SKILL.md 본문 (상위 6줄 공개, 7줄부터 블러 처리)",
+	"form.submit": "스킬 저장 및 SHA-256 계산",
+	"skills.heading": "스킬 카탈로그 및 SHA-256 스냅샷",
+	"skills.colSlug": "슬러그",
+	"skills.colTitle": "제목",
+	"skills.colPlatform": "플랫폼",
+	"skills.colHash": "SHA-256 (12)",
+	"skills.colUnlocks": "해제 수",
+	"skills.empty": "저장된 스킬이 없습니다. 위에서 예시를 불러오거나 새로 만드세요.",
+	"leads.heading": "Emailit Verify 차단 및 인증 기록",
+	"leads.colEmail": "이메일",
+	"leads.colSkill": "스킬",
+	"leads.colStatus": "상태",
+	"leads.colReason": "Verify 결과",
+	"leads.empty": "아직 요청 기록이 없습니다.",
+	"delete.btn": "삭제",
+	"guide.step1": "설정에서 Emailit API 키, 발신자 이메일 및 사이트 URL을 입력하세요.",
+	"guide.step2": "SKILL.md를 붙여넣으면 줄 수와 SHA-256 해시가 자동 계산됩니다.",
+	"guide.step3": "1줄 임베드 코드를 페이지에 붙여넣고 인증 리드를 수집하세요.",
+	"faq1.q": "Emailit API 키 없이도 테스트할 수 있나요?",
+	"faq1.a": "네, 기본 일회용 차단이 동작하며 키 입력 시 실시간 검증과 72시간 메일 발송이 활성화됩니다.",
+	"faq2.q": "FastBlog Pro 업그레이드 장점은?",
+	"faq2.a": "통합 회원 원클릭 다운로드, 6단계 퍼널 및 11개 MCP는 https://fastblog.cc/posts/guide-fastblog-skills-hub 에서 확인하세요.",
+	"toast.preset": "예시 스킬 로드됨: {title} ({slug}).",
+	"toast.saved": "스킬 {title} 저장 완료 ({lines}줄, SHA-256: {hash}).",
+	"toast.deleted": "스킬 {slug} 삭제됨.",
+	"toast.invalid": "제목, 2자 이상 슬러그, SKILL.md 본문을 입력하세요.",
+};
+
+const ES: Record<SkillsHubLiteMsgKey, string> = {
+	...EN,
+	title: "🧰 Skills Hub & Emailit Gate Lite",
+	subtitle: "Vitrina MIT de Skills IA para EmDash: bloqueo en línea 7, filtro Emailit Verify, enlaces HMAC 72h, 8 idiomas y 5 MCP.",
+	"kpi.skills": "Skills Publicados",
+	"kpi.unlocks": "Desbloqueos Únicos",
+	"kpi.leads": "Leads Verificados",
+	"kpi.blocked": "Bloqueados Verify",
+	"embed.heading": "Código de Inserción en 1 Línea",
+	"embed.hint": "Pégalo en cualquier página. Soporta MP4 o Publit.io (https://publito.com/?ref=eric-tung32) y muestra el desenfoque automático en la línea 7.",
+	"preset.threads": "✨ Cargar Ejemplo Threads IA",
+	"preset.seo": "🔎 Cargar Ejemplo SEO GEO",
+	"form.heading": "Crear o Editar Skill IA",
+	"form.title": "Título del Skill",
+	"form.slug": "Slug URL (ej. threads-hook-skill)",
+	"form.category": "Categoría (ej. Threads / SEO)",
+	"form.platform": "Plataforma (muse | claude | chatgpt | gemini)",
+	"form.videoUrl": "URL del Video Demo (opcional)",
+	"form.content": "Contenido SKILL.md (6 líneas visibles, línea 7+ difuminada)",
+	"form.submit": "Guardar Skill y Calcular SHA-256",
+	"skills.heading": "Catálogo de Skills y Huella SHA-256",
+	"skills.empty": "Aún no hay skills guardados. Carga un ejemplo o crea uno arriba.",
+	"leads.heading": "Registro de Emailit Verify y Desbloqueos",
+	"leads.empty": "Aún no hay solicitudes registradas.",
+	"delete.btn": "Eliminar",
+};
+
+const FR: Record<SkillsHubLiteMsgKey, string> = {
+	...EN,
+	title: "🧰 Skills Hub & Emailit Gate Lite",
+	subtitle: "Vitrine MIT de Skills IA pour EmDash : floutage dès la 7e ligne, filtre Emailit Verify, liens HMAC 72h, 8 langues et 5 MCP.",
+	"kpi.skills": "Skills Publiés",
+	"kpi.unlocks": "Déblocages Uniques",
+	"kpi.leads": "Leads Vérifiés",
+	"kpi.blocked": "Bloqués Verify",
+	"embed.heading": "Code d'Intégration en 1 Ligne",
+	"embed.hint": "Collez ce script sur n'importe quelle page. Compatible MP4 ou Publit.io (https://publito.com/?ref=eric-tung32) avec floutage automatique dès la 7e ligne.",
+	"preset.threads": "✨ Charger Exemple Threads IA",
+	"preset.seo": "🔎 Charger Exemple SEO GEO",
+	"form.heading": "Créer ou Modifier un Skill IA",
+	"form.title": "Titre du Skill",
+	"form.slug": "Slug URL (ex. threads-hook-skill)",
+	"form.category": "Catégorie (ex. Threads / SEO)",
+	"form.platform": "Plateforme (muse | claude | chatgpt | gemini)",
+	"form.videoUrl": "URL Vidéo Démo (optionnel)",
+	"form.content": "Contenu SKILL.md (6 lignes visibles, ligne 7+ floutée)",
+	"form.submit": "Enregistrer & Calculer SHA-256",
+	"skills.heading": "Catalogue de Skills & Empreintes SHA-256",
+	"skills.empty": "Aucun skill enregistré pour l'instant.",
+	"leads.heading": "Journal Emailit Verify & Déblocages",
+	"leads.empty": "Aucune demande enregistrée pour l'instant.",
+	"delete.btn": "Supprimer",
+};
+
+const DE: Record<SkillsHubLiteMsgKey, string> = {
+	...EN,
+	title: "🧰 Skills Hub & Emailit Gate Lite",
+	subtitle: "MIT-Open-Source KI-Skills-Showcase: 6-Zeilen-Blur, Emailit-Verify-Schutz, HMAC-72h-Links, 8 Sprachen & 5 MCP-Tools.",
+	"kpi.skills": "Veröffentlichte Skills",
+	"kpi.unlocks": "Eindeutige Freischaltungen",
+	"kpi.leads": "Verifizierte Leads",
+	"kpi.blocked": "Verify Blockiert",
+	"embed.heading": "1-Zeilen-Embed & Unschärfe-Vorschau",
+	"embed.hint": "Auf jeder Seite einbinden. Unterstützt MP4 oder Publit.io (https://publito.com/?ref=eric-tung32) und aktiviert automatisch die Weichzeichnung ab Zeile 7.",
+	"preset.threads": "✨ Threads-KI-Beispiel laden",
+	"preset.seo": "🔎 GEO-SEO-Beispiel laden",
+	"form.heading": "KI-Skill erstellen oder bearbeiten",
+	"form.title": "Skill-Titel",
+	"form.slug": "URL-Slug (z. B. threads-hook-skill)",
+	"form.category": "Kategorie (z. B. Threads / SEO)",
+	"form.platform": "Plattform (muse | claude | chatgpt | gemini)",
+	"form.videoUrl": "Demo-Video-URL (optional)",
+	"form.content": "SKILL.md-Inhalt (erste 6 Zeilen sichtbar, ab Zeile 7 unscharf)",
+	"form.submit": "Speichern & SHA-256 berechnen",
+	"skills.heading": "Skills-Katalog & SHA-256-Snapshots",
+	"skills.empty": "Noch keine Skills gespeichert.",
+	"leads.heading": "Emailit Verify & Freischalt-Protokoll",
+	"leads.empty": "Noch keine Anfragen protokolliert.",
+	"delete.btn": "Löschen",
+};
+
+export const SKILLS_HUB_LITE_MESSAGES: Record<SupportedUiLocale, Record<SkillsHubLiteMsgKey, string>> = {
+	"zh-TW": ZH_TW,
+	"zh-CN": ZH_CN,
+	en: EN,
+	ja: JA,
+	ko: KO,
+	es: ES,
+	fr: FR,
+	de: DE,
+};

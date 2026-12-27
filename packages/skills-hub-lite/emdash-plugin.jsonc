@@ -1,0 +1,127 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "skills-hub-lite",
+	"name": "Skills Hub & Emailit Gate Lite",
+	"description": "MIT EmDash AI Skills showcase: 6-line blur gate, Emailit Verify spam shield, HMAC 72h unlock links, 8-locale UI & 5 MCP.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"skills-hub",
+		"lead-magnet",
+		"emailit-verify",
+		"ai-prompts",
+		"mcp"
+	],
+	"capabilities": [
+		"network:request"
+	],
+	"allowedHosts": [
+		"api.emailit.com"
+	],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/skills-hub-lite",
+				"label": "Skills Hub Lite",
+				"icon": "sparkles"
+			}
+		],
+		"settingsSchema": {
+			"emailitApiKey": {
+				"type": "secret",
+				"label": "Emailit API Key (BYOK)",
+				"description": "Optional Emailit API key sent exclusively to api.emailit.com for real-time Verify checks and 72h unlock email delivery."
+			},
+			"fromEmail": {
+				"type": "string",
+				"label": "Verified Sender Email",
+				"description": "Verified sender address on your Emailit domain (e.g. skills@example.com).",
+				"default": ""
+			},
+			"fromName": {
+				"type": "string",
+				"label": "Sender Display Name",
+				"description": "Sender display name shown in unlock emails.",
+				"default": "Skills Hub"
+			},
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate 1-line embed snippets and tokenized unlock links.",
+				"placeholder": "https://example.com"
+			},
+			"verifyStrictness": {
+				"type": "string",
+				"label": "Emailit Verify Strictness (strict | standard)",
+				"description": "Use strict to block catch-all and risky emails alongside invalid and disposable domains.",
+				"default": "strict"
+			},
+			"recommendedUrl": {
+				"type": "url",
+				"label": "Post-Copy Offer URL (Optional)",
+				"description": "Optional public offer or product page URL shown after a visitor copies an unlocked skill.",
+				"placeholder": "https://example.com/offer"
+			},
+			"recommendedLabel": {
+				"type": "string",
+				"label": "Post-Copy Offer CTA Label",
+				"description": "Button label rendered on the optional post-copy upgrade card.",
+				"default": "Explore Pro Automation Bundle"
+			}
+		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/screen-1-overview.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-2-workspace.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-3-guided-tour.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/screen-4-frontend.png",
+					"lang": "en"
+				}
+			]
+		}
+	}
+}

@@ -330,6 +330,61 @@ const PLUGIN_DEMO_SEEDS = {
 			},
 		},
 	},
+	"skills-hub-lite": {
+		label: "Skills Hub & Emailit Gate Lite",
+		settings: {
+			siteOrigin: "http://127.0.0.1:4399",
+			verifyStrictness: "strict",
+			recommendedUrl: "https://isuperman.tw/shop/skill-setup-service",
+			recommendedLabel: "Get Done-For-You Skill Setup ->",
+		},
+		kv: {
+			"ui:locale": "en",
+			"stats:blocked_count": 14,
+			"skill:threads-hook-skill": {
+				slug: "threads-hook-skill",
+				title: "Threads Viral Hook Generator Skill",
+				category: "Threads",
+				platform: "claude",
+				demoVideoUrl: "",
+				skillMdContent: "# Threads Viral Hook Generator\n## Goal\nWrite high-retention 5-post Threads sequences.\n## Inputs\n- Topic & audience pain point\n- Optional CTA resource URL\n## Execution Steps\n1. Draft 3 curiosity-gap openers under 45 chars.\n2. Format concise proof bullets with zero fluff.\n3. Place resource CTA cleanly in reply #1.",
+				lineCount: 10,
+				sha256Hash: "8c4b9e217a10d5f4a8e31b2c9901f23a77bc551290aa11bb22cc33dd44ee55ff",
+				unlockCount: 128,
+				updatedAt: "2026-12-27T08:00:00.000Z",
+			},
+			"skill:geo-seo-audit-skill": {
+				slug: "geo-seo-audit-skill",
+				title: "GEO AI Search Audit Checklist Skill",
+				category: "SEO",
+				platform: "muse",
+				demoVideoUrl: "",
+				skillMdContent: "# GEO AI Search Audit\n## Goal\nCheck llms.txt, JSON-LD, and AI crawler directives.\n## Checklist\n1. Verify HTTP 200 on /llms.txt and sitemap.xml.\n2. Confirm VideoObject and HowTo structured data.\n3. Audit robots.txt for PerplexityBot and GPTBot.\n4. Output prioritized entity-richness fixes.",
+				lineCount: 8,
+				sha256Hash: "4f2a7c9012de3344ab11cd22ef339012bb44556677889900aabbccddeeff1122",
+				unlockCount: 86,
+				updatedAt: "2026-12-27T07:30:00.000Z",
+			},
+			"lead:threads-hook-skill:alex@gmail.com": {
+				id: "threads-hook-skill:alex@gmail.com",
+				email: "alex@gmail.com",
+				skillSlug: "threads-hook-skill",
+				status: "verified",
+				verifyReason: "emailit_valid",
+				createdAt: "2026-12-27T08:05:00.000Z",
+				verifiedAt: "2026-12-27T08:06:00.000Z",
+			},
+			"lead:threads-hook-skill:bot@mailinator.com": {
+				id: "threads-hook-skill:bot@mailinator.com",
+				email: "bot@mailinator.com",
+				skillSlug: "threads-hook-skill",
+				status: "blocked",
+				verifyReason: "disposable_domain",
+				createdAt: "2026-12-27T08:10:00.000Z",
+				verifiedAt: "",
+			},
+		},
+	},
 };
 
 const instances = new Map();
@@ -534,7 +589,7 @@ function renderAdminShell(slug, label, blockRes) {
   .field input,.field select,.field textarea{padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-family:inherit}
   .toggle-field{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;grid-column:span 2}
   .bk-form-foot{grid-column:span 2;display:flex;justify-content:flex-end;margin-top:4px}
-  .bk-table-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+  .bk-table-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow-x:auto;max-width:100%}
   .bk-table{width:100%;border-collapse:collapse;font-size:13px}
   .bk-table th{text-align:left;padding:11px 14px;background:#f8fafc;color:#475569;font-weight:700;border-bottom:1px solid #e2e8f0}
   .bk-table td{padding:11px 14px;border-bottom:1px solid #f1f5f9;color:#0f172a}
@@ -546,6 +601,16 @@ function renderAdminShell(slug, label, blockRes) {
   .menu-select{padding:7px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:13px;font-weight:600;color:#0f172a;cursor:pointer}
   .toast{padding:11px 16px;border-radius:10px;font-size:13px;font-weight:600;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
   .toast-error{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+  @media (max-width:768px){
+    body{flex-direction:column}
+    .sidebar{width:100%;flex-direction:row;flex-wrap:wrap;padding:12px 14px;align-items:center}
+    .brand{border-bottom:none;padding:4px 8px 4px 0;margin-bottom:0;margin-right:auto}
+    .topbar{padding:0 16px}
+    .content{padding:16px 14px 48px}
+    .bk-section{flex-direction:column;align-items:flex-start}
+    .bk-form{grid-template-columns:1fr}
+    .toggle-field,.bk-form-foot{grid-column:span 1}
+  }
 </style>
 </head>
 <body>
@@ -614,15 +679,20 @@ function renderFrontendPreview(slug) {
 	if (slug === "affiliate-lite") {
 		return `<!doctype html><html><head><meta charset="utf-8"><title>Affiliate &amp; Referral Tracker Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:48px 24px;color:#0f172a}.wrap{max-width:880px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:32px;box-shadow:0 12px 32px rgba(15,23,42,.06)}h1{margin:0 0 8px;font-size:24px}p.sub{margin:0 0 22px;color:#475569;font-size:14px;line-height:1.6}</style></head><body><div class="wrap"><h1>Partner Program &amp; First-Party Referral Tracking</h1><p class="sub">Embedded via 1-line deferred script with zero external permissions. Visiting any page with <code>?ref=eric-kol</code> sets a 30-day first-party cookie and increments partner clicks inside isolated Plugin KV.</p><div data-emdash-affiliate-banner data-rate="20" data-days="30"></div></div><script src="/_emdash/api/plugins/affiliate-lite/embed-js" defer></script></body></html>`;
 	}
+	if (slug === "skills-hub-lite") {
+		return `<!doctype html><html><head><meta charset="utf-8"><title>Skills Hub &amp; Emailit Gate Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:40px 24px;color:#0f172a}.wrap{max-width:960px;margin:0 auto}h1{margin:0 0 8px;font-size:26px}p.sub{margin:0 0 20px;color:#475569;font-size:14px;line-height:1.6}</style></head><body><div class="wrap"><h1>Free AI Skills Vault (6-Line Blur Gate + Emailit Verify)</h1><p class="sub">Embedded via 1-line deferred script. Displays public 6-line snapshots with SHA-256 hashes, blocks disposable emails via Emailit Verify, and delivers 72h HMAC-signed unlock pages.</p><div data-emdash-skills="all"></div></div><script src="/_emdash/api/plugins/skills-hub-lite/embed-js" defer></script></body></html>`;
+	}
 	return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(slug)} — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:48px 24px;color:#0f172a}.card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;text-align:center}</style></head><body><div class="card"><h2>Live Frontend Embed — ${esc(slug)}</h2><div data-emdash-store="default" data-emdash-newsletter="default" data-emdash-webinar="launch-in-15m" data-emdash-course="emdash-quickstart"></div></div><script src="/_emdash/api/plugins/${esc(slug)}/embed-js" defer></script></body></html>`;
 }
 
-const PORT = Number(process.env.HARNESS_PORT || 4399);
+const CLI_SLUG = (process.argv.find((a) => a.startsWith("--slug=")) || "").slice("--slug=".length).trim();
+const CLI_PORT = Number((process.argv.find((a) => a.startsWith("--port=")) || "").slice("--port=".length).trim() || 0);
+const PORT = CLI_PORT || Number(process.env.HARNESS_PORT || 4399);
 
 const server = http.createServer(async (req, res) => {
 	try {
 		const urlObj = new URL(req.url || "/", `http://127.0.0.1:${PORT}`);
-		const p = urlObj.pathname;
+		const p = (urlObj.pathname === "/" && CLI_SLUG) ? `/admin/${CLI_SLUG}` : urlObj.pathname;
 
 		if (p.startsWith("/admin/")) {
 			const slug = p.slice("/admin/".length).replace(/\/+$/, "");
