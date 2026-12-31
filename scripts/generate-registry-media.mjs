@@ -130,6 +130,14 @@ export const PLUGIN_MEDIA_SPECS = {
 		accent: "#10b981",
 		bg2: "#064e3b",
 	},
+	"contracts-lite": {
+		title: "Contract E-Sign & Proposals Lite",
+		tagline: "5 templates, accountless signing portal, Respond notes & SHA-256 certificates",
+		badge: "Emailit BYOK · 8 Locales · 5 MCP Tools",
+		emoji: "✍️",
+		accent: "#3b82f6",
+		bg2: "#1e3a8a",
+	},
 };
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));

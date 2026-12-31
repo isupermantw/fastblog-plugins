@@ -385,6 +385,66 @@ const PLUGIN_DEMO_SEEDS = {
 			},
 		},
 	},
+	"contracts-lite": {
+		label: "Contract E-Sign & Proposals Lite",
+		settings: {
+			siteOrigin: "http://127.0.0.1:4399",
+			partyACompany: "Superman Advisory Co.",
+			partyASigner: "Eric Tung",
+		},
+		kv: {
+			"ui:locale": "en",
+			"stats:seq": 2,
+			"contract:CT-20270101-0001": {
+				contractNo: "CT-20270101-0001",
+				title: "AI Business Accelerator Consulting Retainer",
+				templateSlug: "consulting",
+				partyACompany: "Superman Advisory Co.",
+				partyASigner: "Eric Tung",
+				partyBName: "Claire Lin",
+				partyBEmail: "claire.lin@example.com",
+				amount: "NT$ 150,000",
+				effectiveDate: "2027-01-01",
+				renderedBody: "This Consulting Agreement is entered into between Superman Advisory Co. (Eric Tung) and Claire Lin.",
+				status: "signed",
+				signedByName: "Claire Lin",
+				signedIp: "203.0.113.45",
+				signedUserAgent: "Chrome/131",
+				signedAt: "2027-01-01T08:30:00.000Z",
+				certificateSha256: "9b1e7c4420a1f8d23b4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b",
+				createdAt: "2027-01-01T08:00:00.000Z",
+				updatedAt: "2027-01-01T08:30:00.000Z",
+			},
+			"contract:CT-20270101-0002": {
+				contractNo: "CT-20270101-0002",
+				title: "Mutual NDA — AI Funnel Integration",
+				templateSlug: "nda",
+				partyACompany: "Superman Advisory Co.",
+				partyASigner: "Eric Tung",
+				partyBName: "Marcus Wu",
+				partyBEmail: "marcus.wu@example.com",
+				amount: "Mutual Confidentiality",
+				effectiveDate: "2027-01-01",
+				renderedBody: "Mutual Confidentiality Agreement between Superman Advisory Co. and Marcus Wu.",
+				status: "sent",
+				signedByName: "",
+				signedIp: "",
+				signedUserAgent: "",
+				signedAt: "",
+				certificateSha256: "",
+				createdAt: "2027-01-01T08:40:00.000Z",
+				updatedAt: "2027-01-01T08:40:00.000Z",
+			},
+			"respond:CT-20270101-0002_demo": {
+				id: "CT-20270101-0002_demo",
+				contractNo: "CT-20270101-0002",
+				kind: "question",
+				message: "Can we list the project codename cleanly in Clause 1?",
+				clientIp: "203.0.113.78",
+				createdAt: "2027-01-01T08:45:00.000Z",
+			},
+		},
+	},
 };
 
 const instances = new Map();
@@ -681,6 +741,9 @@ function renderFrontendPreview(slug) {
 	}
 	if (slug === "skills-hub-lite") {
 		return `<!doctype html><html><head><meta charset="utf-8"><title>Skills Hub &amp; Emailit Gate Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:40px 24px;color:#0f172a}.wrap{max-width:960px;margin:0 auto}h1{margin:0 0 8px;font-size:26px}p.sub{margin:0 0 20px;color:#475569;font-size:14px;line-height:1.6}</style></head><body><div class="wrap"><h1>Free AI Skills Vault (6-Line Blur Gate + Emailit Verify)</h1><p class="sub">Embedded via 1-line deferred script. Displays public 6-line snapshots with SHA-256 hashes, blocks disposable emails via Emailit Verify, and delivers 72h HMAC-signed unlock pages.</p><div data-emdash-skills="all"></div></div><script src="/_emdash/api/plugins/skills-hub-lite/embed-js" defer></script></body></html>`;
+	}
+	if (slug === "contracts-lite") {
+		return `<!doctype html><html><head><meta charset="utf-8"><title>Contract E-Sign &amp; Proposals Lite — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:40px 24px;color:#0f172a}.wrap{max-width:920px;margin:0 auto}h1{margin:0 0 8px;font-size:26px}p.sub{margin:0 0 20px;color:#475569;font-size:14px;line-height:1.6}</style></head><body><div class="wrap"><h1>Active Proposals &amp; Accountless E-Signature Cards</h1><p class="sub">Embedded via 1-line deferred script. Displays commercial agreements with Party A details, fee summaries, and SHA-256 audit status.</p><div data-emdash-contract="default"></div></div><script src="/_emdash/api/plugins/contracts-lite/embed-js" defer></script></body></html>`;
 	}
 	return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(slug)} — Frontend Preview</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;margin:0;padding:48px 24px;color:#0f172a}.card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;text-align:center}</style></head><body><div class="card"><h2>Live Frontend Embed — ${esc(slug)}</h2><div data-emdash-store="default" data-emdash-newsletter="default" data-emdash-webinar="launch-in-15m" data-emdash-course="emdash-quickstart"></div></div><script src="/_emdash/api/plugins/${esc(slug)}/embed-js" defer></script></body></html>`;
 }

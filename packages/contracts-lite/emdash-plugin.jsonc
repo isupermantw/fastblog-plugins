@@ -1,0 +1,119 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "contracts-lite",
+	"name": "Contract E-Sign & Proposals Lite",
+	"description": "MIT EmDash e-contract tool: 5 templates, 1-line signing embed, Emailit BYOK delivery, SHA-256 certificate, 8-locale UI & 5 MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"contracts",
+		"e-signature",
+		"proposals",
+		"emailit",
+		"mcp"
+	],
+	"capabilities": [
+		"network:request"
+	],
+	"allowedHosts": [
+		"api.emailit.com"
+	],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/contracts-lite",
+				"label": "Contracts Lite",
+				"icon": "file-signature"
+			}
+		],
+		"settingsSchema": {
+			"emailitApiKey": {
+				"type": "secret",
+				"label": "Emailit API Key (BYOK)",
+				"description": "Optional Emailit API key sent exclusively to api.emailit.com to email tokenized contract signing links."
+			},
+			"fromEmail": {
+				"type": "string",
+				"label": "Verified Sender Email",
+				"description": "Verified sender address on your Emailit domain (e.g. contracts@example.com).",
+				"default": ""
+			},
+			"fromName": {
+				"type": "string",
+				"label": "Sender Display Name",
+				"description": "Sender display name shown in contract invite emails.",
+				"default": "Contract Lite"
+			},
+			"partyACompany": {
+				"type": "string",
+				"label": "Default Party A Company",
+				"description": "Default sender / company name interpolated as {{party_a_company}} in templates.",
+				"default": "Demo Consulting Co."
+			},
+			"partyASigner": {
+				"type": "string",
+				"label": "Default Party A Signer",
+				"description": "Authorized representative name interpolated as {{party_a_signer}}.",
+				"default": "Alex Chen"
+			},
+			"siteOrigin": {
+				"type": "url",
+				"label": "Public Site Origin",
+				"description": "Base HTTPS origin used to generate 1-line embed snippets and tokenized signing links.",
+				"placeholder": "https://example.com"
+			},
+			"proUpgradeUrl": {
+				"type": "url",
+				"label": "Pro Guide URL (Optional)",
+				"description": "Optional URL linking to full FastBlog Pro Contract Superman guide.",
+				"default": "https://fastblog.cc/posts/guide-fastblog-contracts"
+			}
+		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/01-overview.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/02-workspace.png",
+					"lang": "en"
+				}
+			]
+		}
+	}
+}
