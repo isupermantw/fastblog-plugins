@@ -1,0 +1,104 @@
+{
+	"$schema": "../../node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+	"slug": "nav-lite",
+	"name": "Navigation & Mobile Drawer Lite",
+	"description": "MIT EmDash navigation & mobile hamburger drawer builder: starter presets, 1-line drop-in embed, 8-locale UI & 5 AI design MCP tools.",
+	"publisher": "did:plc:776f7xdpfb7dj5ti2l3au3ga",
+	"license": "MIT",
+	"author": {
+		"name": "FastBlog Team",
+		"url": "https://fastblog.cc"
+	},
+	"security": {
+		"email": "security@fastblog.cc"
+	},
+	"repo": "https://github.com/isupermantw/fastblog-plugins",
+	"keywords": [
+		"navigation",
+		"menu",
+		"mega-menu",
+		"hamburger",
+		"mcp"
+	],
+	"capabilities": [],
+	"allowedHosts": [],
+	"storage": {},
+	"admin": {
+		"pages": [
+			{
+				"path": "/nav-lite",
+				"label": "Navigation Lite",
+				"icon": "compass"
+			}
+		],
+		"settingsSchema": {
+			"brandName": {
+				"type": "string",
+				"label": "Brand Name",
+				"description": "Brand title displayed on the left side of the navigation bar.",
+				"default": "My EmDash Site"
+			},
+			"accentColor": {
+				"type": "string",
+				"label": "Accent Color (Hex)",
+				"description": "Primary hex color for hover states and CTA button.",
+				"default": "#4f46e5"
+			},
+			"ctaLabel": {
+				"type": "string",
+				"label": "Primary CTA Button Label",
+				"description": "Text shown on the header CTA button.",
+				"default": "Get Started"
+			},
+			"ctaUrl": {
+				"type": "string",
+				"label": "Primary CTA URL",
+				"description": "Relative path or HTTPS link for the CTA button.",
+				"default": "/shop"
+			},
+			"proUpgradeUrl": {
+				"type": "url",
+				"label": "Pro Guide URL (Optional)",
+				"description": "Optional link to the full FastBlog Navigation Superman Pro guide.",
+				"default": "https://fastblog.cc/posts/guide-fastblog-nav"
+			}
+		}
+	},
+	"sections": {
+		"description": {
+			"file": "./docs/description.md"
+		},
+		"installation": {
+			"file": "./docs/installation.md"
+		},
+		"faq": {
+			"file": "./docs/faq.md"
+		},
+		"security": {
+			"file": "./docs/security.md"
+		},
+		"changelog": {
+			"file": "./docs/changelog.md"
+		}
+	},
+	"release": {
+		"artifacts": {
+			"icon": {
+				"file": "./images/icon.png"
+			},
+			"banner": {
+				"file": "./images/banner.png"
+			},
+			"screenshots": [
+				{
+					"file": "./images/01-overview.png",
+					"lang": "en"
+				},
+				{
+					"file": "./images/02-workspace.png",
+					"lang": "en"
+				}
+			]
+		}
+	}
+}
